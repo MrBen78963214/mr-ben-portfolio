@@ -1,0 +1,1605 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Mr.Ben 個人作品集 — 設計 / 影像 / 企劃</title>
+<meta name="description" content="Mr.Ben 個人作品集：首頁陳列設計、影像與企劃作品，另有專長、關於我與聯絡分頁。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --black:#0a0a0a; --ink:#111110; --white:#f4f4f1; --paper:#ececea;
+    --grey:#8a8a86; --line:rgba(244,244,241,.16); --line-d:rgba(10,10,10,.16);
+    --red:#ff2b17;
+    --font-d:"Anton","Noto Sans TC",sans-serif;
+    --font-b:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    --font-m:"IBM Plex Mono",ui-monospace,monospace;
+    --pad:clamp(20px,4.5vw,64px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--black);color:var(--white);font-family:var(--font-b);
+    font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  body.lock{overflow:hidden}
+  ::selection{background:var(--red);color:#fff}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:40px}
+  :focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  .mono{font-family:var(--font-m);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .red{color:var(--red)}
+
+  /* film grain */
+  .grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:200;opacity:.055;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:grain 8s steps(10) infinite}
+  @keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-2%)}80%{transform:translate(3%,3%)}}
+
+  /* ---------- fixed nav ---------- */
+  header{position:fixed;inset:0 0 auto 0;z-index:100;background:var(--black);color:#fff;border-bottom:1px solid var(--line);pointer-events:auto}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad)}
+  .logo{font-family:var(--font-d);font-size:26px;letter-spacing:.04em;line-height:1;display:inline-flex;align-items:center;min-height:40px}
+  .logo sup{font-size:11px;margin-left:2px}
+  .nav-links{display:flex;gap:clamp(18px,3.5vw,44px)}
+  .nav-links a{font-family:var(--font-m);font-size:13px;letter-spacing:.16em;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 4px;position:relative;cursor:pointer}
+  .nav-links a i{font-style:normal;font-size:10px;opacity:.55}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:6px;height:1px;width:0;background:#fff;transition:width .35s cubic-bezier(.7,0,.2,1)}
+  .nav-links a:hover::after,.nav-links a.on::after{width:100%}
+  .burger{display:none;font-family:var(--font-m);font-size:13px;letter-spacing:.16em;align-items:center;gap:8px}
+  .burger span{display:block;width:22px;height:2px;background:#fff;position:relative}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:22px;height:2px;background:#fff}
+  .burger span::before{top:-7px}.burger span::after{top:7px}
+
+  .menu{position:fixed;inset:0;background:var(--black);z-index:150;display:none;flex-direction:column;justify-content:center;
+    padding:0 var(--pad)}
+  .menu.open{display:flex;animation:menuIn .45s cubic-bezier(.2,.8,.2,1)}
+  @keyframes menuIn{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+  .menu a{font-family:var(--font-d);font-size:clamp(52px,15vw,96px);line-height:1.12;display:flex;align-items:baseline;gap:18px;border-bottom:1px solid var(--line);padding:10px 0}
+  .menu a small{font-family:var(--font-b);font-weight:900;font-size:clamp(18px,5vw,26px)}
+  .menu a i{font-style:normal;font-family:var(--font-m);font-size:12px;color:var(--red)}
+  .menu-close{position:absolute;top:14px;right:var(--pad);font-family:var(--font-m);font-size:13px;letter-spacing:.16em;display:flex;align-items:center;gap:8px}
+  .menu-foot{margin-top:34px;color:var(--grey)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--black)}
+  /* 照片靠右陳列：柔光燈前的 Mr.Ben 落在標題右側，左緣淡入黑底。
+     寬度隨視窗比例連續收窄（42vw+52svh）、右緣隨比例往外推，
+     比例越寬（全幅／超寬）主體越靠右：一般桌機頭部約在畫面 67%，
+     16:9 全幅約 68%，21:9 超寬約 71%，標題不壓臉、光暈保留身後 */
+  .hero-img{position:absolute;top:3%;right:min(0px,calc(30svh - 20vw));left:auto;
+    width:clamp(66vw,calc(42vw + 52svh),84vw);height:97%;object-fit:cover;object-position:6% 18%;will-change:transform;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.55) 34%,rgba(10,10,10,0) 58%),linear-gradient(0deg,rgba(10,10,10,.92),transparent 42%)}
+  .hero-in{position:relative;z-index:2;padding:120px var(--pad) 0}
+  .hero-tag{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .hero-tag .dot{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  /* row-gap 把 MR. 與 BEN 兩行拉開一點（約字級 4%），BEN 與「作品集」同行不受影響 */
+  h1{font-family:var(--font-d);font-weight:400;line-height:.86;letter-spacing:.005em;text-transform:uppercase;
+    display:flex;flex-direction:column;row-gap:clamp(3px,.62vw,10px)}
+  /* 進場遮罩上下撐開再以負 margin 補償：line-height .86 的行框比字身矮，
+     BEN 描邊字頂線與「作品集」字底會落在 overflow:hidden 遮罩外被吃掉；
+     padding 讓遮罩涵蓋完整字身，負 margin 抵銷後標題位置與行距不變 */
+  h1 .row{display:block;overflow:hidden;
+    padding-block:clamp(10px,1.6vw,26px);margin-block:calc(-1 * clamp(10px,1.6vw,26px))}
+  h1 .row>span{display:inline-block;transform:translateY(125%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+  h1 .row:nth-child(2)>span{animation-delay:.12s}
+  @keyframes rise{to{transform:translateY(0)}}
+  h1 .big{font-size:clamp(76px,15.5vw,240px)}
+  h1 .stroke{color:transparent;-webkit-text-stroke:2px var(--white)}
+  h1 .zh{font-family:var(--font-b);font-weight:900;font-size:clamp(26px,5vw,76px);letter-spacing:.06em;vertical-align:baseline;margin-left:.18em}
+  .hero-sub{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;font-size:clamp(17px,2.4vw,24px);font-weight:700;line-height:1.45}
+  .rot{display:inline-block;min-width:2em;text-align:center;color:var(--red);position:relative;overflow:hidden;height:1.45em;line-height:1.45;vertical-align:top}
+  .rot b{display:block;height:1.45em;line-height:1.45;font-size:inherit;font-weight:900;transition:transform .38s cubic-bezier(.7,0,.2,1),opacity .38s}
+  .rot b.out{transform:translateY(-70%);opacity:0}
+  .rot b.in{transform:translateY(70%);opacity:0;transition:none}
+  .hero-meta{position:relative;z-index:2;margin-top:clamp(36px,6vh,64px);border-top:1px solid var(--line);
+    display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:16px;padding:18px var(--pad) 26px;align-items:end}
+  .hero-meta .k{color:var(--grey);margin-bottom:4px}
+  .hero-meta .v{font-weight:900;font-size:clamp(16px,2vw,21px);line-height:1.35}
+  .scroll-cue{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--grey)}
+  .scroll-cue .arr{font-size:20px;animation:bob 1.8s ease-in-out infinite;color:var(--white)}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+  /* ---------- marquee ---------- */
+  .marquee{overflow:hidden;background:var(--white);color:var(--black);border-block:1px solid var(--black)}
+  .marquee.dark{background:var(--black);color:var(--white);border-block-color:var(--line)}
+  .mq-track{display:flex;width:max-content;animation:mq 40s linear infinite}
+  .marquee.rev .mq-track{animation-direction:reverse}
+  .mq-track span{font-family:var(--font-d);font-size:clamp(22px,3.4vw,40px);line-height:1;padding:12px 0;white-space:nowrap;text-transform:uppercase}
+  .mq-track em{font-style:normal;color:var(--red);padding:0 .45em}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  /* ---------- pages（分頁：一次只顯示一頁） ---------- */
+  .page{display:none}
+  .page.active{display:block;animation:pageIn .55s cubic-bezier(.2,.8,.2,1)}
+  @keyframes pageIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .page[data-page="about"]{background:var(--white)}
+  .page:not([data-page="home"]) > section{padding-top:clamp(124px,15vw,196px)}
+  .page:focus{outline:none}
+
+  /* ---------- sections ---------- */
+  section{padding:clamp(72px,11vw,150px) var(--pad)}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(30px,5vw,56px)}
+  .sec-title{font-family:var(--font-d);font-weight:400;text-transform:uppercase;line-height:.9;font-size:clamp(52px,10vw,148px)}
+  .sec-title .zh{font-family:var(--font-b);font-weight:900;font-size:.42em;letter-spacing:.08em;margin-left:.25em;vertical-align:baseline}
+  .sec-idx{color:var(--grey);text-align:right}
+  .sec-idx b{display:block;font-family:var(--font-d);font-weight:400;font-size:30px;color:inherit;letter-spacing:.05em}
+
+  /* ---------- works ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(28px,4vw,48px)}
+  .filters button{font-family:var(--font-m);font-size:13px;letter-spacing:.12em;border:1px solid rgba(244,244,241,.45);border-radius:999px;padding:9px 20px;transition:background .25s,color .25s,border-color .25s}
+  .filters button:hover{border-color:var(--white)}
+  .filters button.on{background:var(--white);color:var(--black);border-color:var(--white)}
+  .filters button i{font-style:normal;opacity:.55;margin-left:6px}
+  /* 作品區滿版：標題列／說明／篩選保留左右留白，磚塊貼齊螢幕邊緣 */
+  #work{padding-left:0;padding-right:0;padding-bottom:0}
+  #work .sec-head,#work .filters{margin-left:var(--pad);margin-right:var(--pad)}
+  /* 以圖為底：單欄滿版影像磚塊上下堆疊，零間距、無邊框、無圓角 */
+  .grid{display:flex;flex-direction:column;gap:0}
+  /* 磚塊高度：74svh 為基準，寬螢幕以寬度比例墊高（最扁約 2.17:1、上限 106svh），
+     窄螢幕／手機以 71vw 封頂（最窄約 1.41:1），避免直式磚塊把封面左右裁掉主體；
+     各種顯示比例下磚塊比例都落在 1.41–2.25 之間，封面主體完整 */
+  .card{position:relative;display:block;width:100%;height:min(106svh,max(74svh,46vw),71vw);text-align:left;
+    padding:0;overflow:hidden;background:#181817;animation:cardIn .6s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes cardIn{from{opacity:0}to{opacity:1}}
+  .card::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;z-index:1;pointer-events:none;
+    background:linear-gradient(0deg,rgba(5,5,5,.62),rgba(5,5,5,0))}
+  .cover{display:block;position:absolute;inset:0;overflow:hidden;background:#181817}
+  .cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+  .card:hover .cover img,.card:focus-visible .cover img{transform:scale(1.02)}
+  .cover img{object-position:var(--pos,50% 50%)}
+  .cover picture,.detail-hero .frame picture{display:block;width:100%;height:100%}
+  /* 視窗比例偏窄（手機直式、平板直式、窄視窗）時磚塊約 1.41–1.8:1，
+     改用逐件調好的手機焦點，搭配手機專用裁切圖保主體完整 */
+  @media (max-aspect-ratio:8/5){
+    .card .cover img{object-position:var(--pos-m,var(--pos,50% 50%))}
+  }
+  .card-info{position:absolute;left:var(--pad);right:calc(var(--pad) + 84px);bottom:clamp(26px,4.5vh,48px);z-index:2;color:#fff;min-width:0}
+  .card-info h3{font-size:clamp(41px,6.5vw,97px);font-weight:900;line-height:1.04;letter-spacing:.01em;
+    text-shadow:0 4px 34px rgba(0,0,0,.45);overflow-wrap:break-word}
+  .card-meta{display:block;margin-top:14px;font-family:var(--font-m);font-size:clamp(12px,1.3vw,15px);
+    letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.92);
+    text-shadow:0 2px 16px rgba(0,0,0,.6)}
+  .card-meta .no{color:var(--red)}
+  .card-arr{position:absolute;right:var(--pad);bottom:clamp(22px,4vh,42px);z-index:2;color:#fff;
+    font-size:clamp(40px,4.6vw,68px);font-weight:700;line-height:1;
+    text-shadow:0 3px 22px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.2,.8,.2,1),color .25s}
+  .card:hover .card-arr,.card:focus-visible .card-arr{transform:rotate(90deg);color:var(--red)}
+
+  /* ---------- services accordion ---------- */
+  .svc{border-top:1px solid var(--line)}
+  .svc-item{border-bottom:1px solid var(--line)}
+  .svc-head{width:100%;display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding:clamp(20px,3vw,34px) 4px;text-align:left}
+  .svc-head .no{font-family:var(--font-m);color:var(--red);font-size:13px}
+  .svc-head .en{font-family:var(--font-d);font-size:clamp(34px,6vw,72px);line-height:1;text-transform:uppercase;flex:1;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .svc-head .zh{font-weight:900;font-size:clamp(17px,2.4vw,24px)}
+  .svc-head .plus{font-size:30px;font-weight:300;line-height:1;transition:transform .4s cubic-bezier(.7,0,.2,1);flex:none;width:40px;text-align:center}
+  .svc-item.open .plus{transform:rotate(45deg);color:var(--red)}
+  .svc-head:hover .en{transform:translateX(10px)}
+  .svc-body{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.7,0,.2,1)}
+  .svc-in{display:grid;grid-template-columns:1.2fr 1fr;gap:28px 56px;padding:4px 4px 38px clamp(44px,7vw,110px)}
+  .svc-in p{color:#cfcfc8;max-width:56ch}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+  .chips li{list-style:none;border:1px solid rgba(244,244,241,.4);border-radius:999px;padding:6px 15px;font-size:14px;font-weight:700}
+  .svc-in .fit{grid-column:1/-1;color:var(--grey);font-size:14.5px}
+  .svc-in .fit b{color:var(--white)}
+
+  /* ---------- about ---------- */
+  .about{background:var(--white);color:var(--black)}
+  .about .sec-idx{color:#6d6d68}
+  .about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+  .about-photo{position:relative}
+  .about-photo img{width:100%;aspect-ratio:891/959;object-fit:cover}
+  .about-photo figcaption{display:flex;justify-content:space-between;margin-top:12px;color:#6d6d68}
+  .about-photo .vert{position:absolute;top:16px;right:-8px;writing-mode:vertical-rl;font-family:var(--font-d);letter-spacing:.3em;font-size:15px;background:var(--black);color:var(--white);padding:14px 7px}
+  .about-lead{font-family:var(--font-d);font-size:clamp(36px,4.8vw,62px);line-height:1.12;letter-spacing:.01em;text-transform:uppercase}
+  .about-lead .hl{background:var(--black);color:var(--white);padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .about-txt{margin-top:26px;color:#33332f;max-width:60ch;font-size:17px;line-height:1.85}
+  .about-txt b{color:var(--black);font-weight:900}
+  .about-cta{margin-top:34px;display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:17px;
+    border-bottom:2px solid var(--black);padding-bottom:6px;transition:color .25s,border-color .25s}
+  .about-cta .arr{transition:transform .35s}
+  .about-cta:hover{color:var(--red);border-bottom-color:var(--red)}
+  .about-cta:hover .arr{transform:translate(4px,-4px)}
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,96px);align-items:start}
+  .c-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 2px;border-bottom:1px solid var(--line)}
+  .c-row:first-child{border-top:1px solid var(--line)}
+  .c-row .k{font-family:var(--font-m);font-size:12px;letter-spacing:.14em;color:var(--grey);text-transform:uppercase;display:block;margin-bottom:3px}
+  .c-row .v{font-weight:900;font-size:clamp(19px,2.6vw,27px);line-height:1.3;overflow-wrap:break-word}
+  a.c-row{transition:padding-left .3s cubic-bezier(.2,.8,.2,1)}
+  a.c-row .arr{font-size:26px;line-height:1;flex:none;transition:transform .35s,color .25s}
+  a.c-row:hover{padding-left:12px}
+  a.c-row:hover .arr{transform:translate(4px,-4px);color:var(--red)}
+  .c-note{margin-top:22px;color:var(--grey);font-size:14.5px;max-width:44ch}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .field{display:flex;flex-direction:column;gap:8px}
+  .field.full{grid-column:1/-1}
+  .field label{font-family:var(--font-m);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+  .field label b{color:var(--red);font-weight:400}
+  .field input,.field textarea{
+    background:transparent;border:0;border-bottom:1px solid rgba(244,244,241,.4);color:var(--white);
+    font:inherit;font-size:17px;padding:10px 2px;border-radius:0;min-height:44px;width:100%}
+  .field textarea{resize:vertical;min-height:118px;line-height:1.65}
+  .field input:focus,.field textarea:focus{outline:none;border-bottom-color:var(--white)}
+  .field.err input,.field.err textarea{border-bottom-color:var(--red)}
+  /* 自訂下拉（需求類型／預算）：固定向下展開，不受瀏覽器原生選單位置影響 */
+  .dd{position:relative}
+  .dd-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;
+    background:transparent;border:0;border-bottom:1px solid rgba(244,244,241,.4);color:var(--white);
+    font-size:17px;padding:10px 2px;min-height:44px;transition:border-bottom-color .25s}
+  .dd-btn:focus{outline:none;border-bottom-color:var(--white)}
+  .dd-btn:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  .field.err .dd-btn{border-bottom-color:var(--red)}
+  .dd-btn .dd-val{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dd-btn.is-placeholder .dd-val{color:var(--grey)}
+  .dd-btn .dd-chev{flex:none;width:12px;height:8px;transition:transform .3s cubic-bezier(.7,0,.2,1)}
+  .dd.open .dd-btn{border-bottom-color:var(--white)}
+  .dd.open .dd-chev{transform:rotate(180deg)}
+  .dd-list{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:40;list-style:none;
+    background:var(--white);color:var(--ink);max-height:min(336px,55svh);overflow-y:auto;overscroll-behavior:contain;
+    box-shadow:0 24px 48px rgba(0,0,0,.55);padding:6px 0;
+    opacity:0;transform:translateY(-6px);pointer-events:none;visibility:hidden;
+    transition:opacity .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s linear .22s}
+  .dd.open .dd-list{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition-delay:0s}
+  .dd-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:11px 16px;font-size:16px;line-height:1.45;cursor:pointer;min-height:46px}
+  .dd-list li .dd-check{flex:none;color:var(--red);font-weight:900;opacity:0}
+  .dd-list li[aria-selected="true"]{font-weight:900}
+  .dd-list li[aria-selected="true"] .dd-check{opacity:1}
+  .dd-list li.active{background:var(--ink);color:var(--white)}
+  .dd-list li.active .dd-check{color:var(--red)}
+  .field .msg{display:none;color:var(--red);font-size:13.5px;font-weight:700}
+  .field.err .msg{display:block}
+  .submit{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--white);color:var(--black);
+    font-weight:900;font-size:19px;padding:18px 24px;margin-top:6px;transition:background .25s,color .25s;text-align:left}
+  .submit:hover{background:var(--red);color:#fff}
+  .submit .arr{font-size:26px;line-height:1}
+  .form-out{grid-column:1/-1;display:none;border:1px solid rgba(244,244,241,.4);padding:22px}
+  .form-out.show{display:block;animation:cardIn .5s both}
+  .form-out h4{font-weight:900;font-size:18px;margin-bottom:12px}
+  .form-out h4 span{color:var(--red)}
+  .form-out pre{white-space:pre-wrap;font-family:var(--font-b);font-size:15px;color:#d8d8d2;background:rgba(244,244,241,.06);padding:16px;line-height:1.75}
+  .form-out .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;align-items:center}
+  .copy-btn{border:1px solid var(--white);border-radius:999px;padding:10px 22px;font-weight:900;transition:background .25s,color .25s;display:inline-flex;align-items:center;min-height:44px}
+  .copy-btn:hover{background:var(--white);color:var(--black)}
+  .form-out .hint{color:var(--grey);font-size:13.5px}
+
+  /* ---------- footer ---------- */
+  /* 與上方區塊拉開明顯距離，全站一致，手機桌機都留足呼吸感 */
+  footer{margin-top:clamp(96px,13vw,180px);border-top:1px solid var(--line);padding:clamp(64px,8vw,104px) var(--pad) 38px}
+  .foot-big{font-family:var(--font-d);font-size:clamp(64px,15.5vw,250px);line-height:.88;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(244,244,241,.55);white-space:nowrap}
+  .foot-big b{font-weight:400;color:var(--white);-webkit-text-stroke:0}
+  .foot-bar{margin-top:clamp(36px,5vw,60px);display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:22px;color:var(--grey)}
+  .foot-right{margin-left:auto;display:flex;align-items:center;gap:clamp(14px,2.4vw,26px)}
+  .foot-social{display:flex;align-items:center;gap:10px}
+  .foot-social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;color:var(--white);transition:color .25s,border-color .25s}
+  .foot-social a:hover,.foot-social a:focus-visible{color:var(--red);border-color:var(--red)}
+  .foot-social svg{width:20px;height:20px;display:block}
+  .to-top{display:inline-flex;align-items:center;gap:8px;color:var(--white);min-height:44px;font-family:var(--font-m);font-size:12px;letter-spacing:.14em;transition:color .25s}
+  .to-top:hover{color:var(--red)}
+
+  /* ---------- project detail overlay ---------- */
+  .detail{position:fixed;inset:0;background:var(--black);z-index:160;overflow-y:auto;overscroll-behavior:contain;display:none}
+  .detail.open{display:block;animation:detailIn .55s cubic-bezier(.2,.8,.2,1)}
+  @keyframes detailIn{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
+  .detail-bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;
+    padding:16px var(--pad);background:rgba(10,10,10,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .detail-close{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-m);font-size:13px;letter-spacing:.14em}
+  .detail-close .x{font-size:22px;line-height:1}
+  .detail-hero{position:relative}
+  /* 作品頁頂部封面：維持 16:8.2 比例，超寬時高度封頂 108svh，避免封面高出螢幕太多 */
+  .detail-hero .frame{aspect-ratio:16/8.2;max-height:108svh;overflow:hidden;background:#181817}
+  .detail-hero .frame img{width:100%;height:100%;object-fit:cover}
+  .detail-hero .frame img{object-position:var(--pos,50% 50%)}
+  /* 作品內文置中欄寬：標題、meta、介紹、圖集、下一個作品共用同一容器、左右邊對齊 */
+  .detail-wrap{width:min(1180px,calc(100% - var(--pad)*2));margin-inline:auto}
+  .detail-title{padding-top:clamp(28px,5vw,56px)}
+  .detail-title .mono{color:var(--red)}
+  .detail-title h2{font-size:clamp(40px,7.2vw,96px);font-weight:900;line-height:1.12;margin-top:10px;overflow-wrap:break-word}
+  .detail-title .en{font-family:var(--font-d);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(244,244,241,.6);font-size:clamp(26px,5vw,58px);line-height:1.1}
+  /* 資訊欄：不畫直分隔線，項目之間以充足間距分隔；僅保留上下橫線 */
+  .detail-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(24px,3.5vw,52px);
+    margin-top:clamp(28px,4vw,48px);padding-block:clamp(20px,2.4vw,26px);border-block:1px solid var(--line)}
+  .detail-meta div{min-width:0;padding-inline:2px}
+  .detail-meta .k{color:var(--grey);margin-bottom:6px}
+  .detail-meta .v{font-weight:900;font-size:17px;line-height:1.5;overflow-wrap:break-word;word-break:keep-all}
+  /* INTRO／GALLERY 小字標籤與內容上下並列：一律在內容正上方、靠容器左上角 */
+  .detail-sec{padding-top:clamp(40px,6vw,72px)}
+  .detail-sec h3{font-family:var(--font-m);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);font-weight:500;margin-bottom:clamp(16px,2.4vw,24px)}
+  .detail-sec .body p{color:#d8d8d2;max-width:64ch}
+  .detail-sec .body p+p{margin-top:16px}
+  .detail-sec .lead{font-size:clamp(19px,2.6vw,26px);font-weight:700;line-height:1.65;color:var(--white)!important}
+
+  /* 影像作品：WATCH 區以封面圖＋播放鈕連到 YouTube（#056，站內影片檔已移除，
+     因發布影片內容檢查未通過）；維持原 4:3 版位，點封面或播放鈕於新分頁開啟 */
+  .video-frame{display:block;position:relative;aspect-ratio:4/3;background:#000;border:1px solid var(--line);overflow:hidden}
+  .video-frame img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+  .video-frame::after{content:"";position:absolute;inset:0;background:rgba(10,10,10,.18);transition:background .35s}
+  .video-play{position:absolute;inset:0;margin:auto;width:clamp(72px,9vw,96px);height:clamp(72px,9vw,96px);
+    border:1.5px solid rgba(244,244,241,.85);border-radius:50%;background:rgba(10,10,10,.55);
+    display:grid;place-items:center;z-index:1;transition:background .3s,border-color .3s,transform .3s}
+  .video-play svg{width:34%;height:34%;margin-left:6%;fill:var(--white)}
+  .video-frame:hover img,.video-frame:focus-visible img{transform:scale(1.03)}
+  .video-frame:hover::after,.video-frame:focus-visible::after{background:rgba(10,10,10,.32)}
+  .video-frame:hover .video-play,.video-frame:focus-visible .video-play{background:var(--red);border-color:var(--red);transform:scale(1.06)}
+  /* 封面下方只留右側 YouTube 連結，左側不放小字說明 */
+  .video-foot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 24px;margin-top:14px;color:var(--grey)}
+  .video-foot a{color:var(--white);font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:40px;transition:color .25s}
+  .video-foot a .arr{transition:transform .35s}
+  .video-foot a:hover{color:var(--red)}
+  .video-foot a:hover .arr{transform:translate(3px,-3px)}
+
+  /* gallery grid：所有圖片一次陳列，原比例完整顯示不裁切；圖片下方不放描述圖說 */
+  .gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1vw,14px);align-items:start}
+  .gal-grid.cols-2{grid-template-columns:repeat(2,1fr)}
+  .gal-grid.cols-1{grid-template-columns:1fr}
+  .gal-item{display:block;width:100%;min-width:0;padding:0;text-align:left}
+  .gal-item.wide{grid-column:1/-1}
+  /* PHOTOS：直式照片跨兩列，後續橫式照片補齊右側，避免留大塊空白 */
+  .photos-grid{grid-auto-flow:dense}
+  .photos-grid .gal-item.portrait{grid-row:span 2}
+  .gal-media{display:block;position:relative;overflow:hidden;background:#181817}
+  .gal-media img{display:block;width:100%;height:auto}
+  .gal-item:hover .gal-media,.gal-item:focus-visible .gal-media{outline:2px solid var(--red);outline-offset:-2px}
+  .gal-zoom{position:absolute;right:10px;bottom:10px;width:34px;height:34px;display:grid;place-items:center;
+    background:rgba(10,10,10,.72);color:#fff;font-size:15px;line-height:1;border-radius:50%;
+    opacity:0;transition:opacity .25s,background .25s}
+  .gal-item:hover .gal-zoom,.gal-item:focus-visible .gal-zoom{opacity:1;background:var(--red)}
+  /* lightbox prev / next buttons */
+  .car-btn{width:48px;height:48px;border:1px solid rgba(244,244,241,.45);border-radius:50%;font-size:19px;display:grid;place-items:center;transition:background .25s,color .25s;flex:none}
+  .car-btn:hover{background:var(--white);color:var(--black)}
+
+  /* 手冊圖集：封面・封底網格並列，內頁幻燈片（僅此作品） */
+  .gal-sub{font-family:var(--font-m);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:14px}
+  .gal-sub b{color:var(--red);font-weight:500}
+  .gal-block + .gal-block{margin-top:clamp(38px,5.5vw,60px)}
+  .slide-stage{position:relative;height:clamp(320px,62vw,760px);background:#181817;border:1px solid var(--line);
+    overflow:hidden;touch-action:pan-y}
+  /* 直式單頁幻燈片（坎城折頁）：舞台拉高，單頁置中完整呈現不裁切 */
+  .slideshow.portrait .slide-stage{height:min(86svh,940px)}
+  .slide-img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;
+    object-fit:contain;opacity:0;transform:translateX(26px);pointer-events:none;user-select:none;-webkit-user-drag:none;
+    transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1)}
+  .slideshow.dir-prev .slide-img{transform:translateX(-26px)}
+  .slide-img.on{opacity:1;transform:none}
+  .slide-open{position:absolute;inset:0;width:100%;height:100%;padding:0;cursor:zoom-in;touch-action:pan-y}
+  .slide-open .gal-zoom{opacity:0}
+  .slide-open:hover .gal-zoom,.slide-open:focus-visible .gal-zoom{opacity:1;background:var(--red)}
+  .slide-prog{height:2px;background:var(--line);margin-top:16px}
+  .slide-prog span{display:block;height:100%;background:var(--red);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+  .slide-ctl{display:flex;align-items:center;gap:clamp(14px,3vw,28px);margin-top:16px}
+  .slide-info{flex:1;min-width:0;text-align:center}
+  .slide-count{display:block;color:var(--red);margin-bottom:3px}
+  /* 幻燈片圖說只留頁碼（如 p.04–05），不放內容描述 */
+  .slide-cap{display:block;color:#d8d8d2;font-family:var(--font-m);font-size:13px;letter-spacing:.08em;line-height:1.55}
+
+  /* 廣告落地頁長圖：9:16 比例容器內上下捲動；桌機寬度再縮小置中，高度不超過 80vh */
+  .landing-head,.landing-scroll,.landing-prog,.landing-foot{width:min(420px,calc(80vh * 9 / 16));margin-inline:auto}
+  .landing-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;margin-bottom:14px}
+  .landing-hint{color:#d8d8d2;font-size:14.5px;font-weight:700}
+  .landing-hint .arr{display:inline-block;color:var(--red);margin-left:8px;animation:bob 1.8s ease-in-out infinite}
+  .landing-pct{color:var(--red)}
+  .landing-scroll{aspect-ratio:9/16;overflow-y:auto;overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;border:1px solid var(--line);background:#181817;
+    scrollbar-width:thin;scrollbar-color:var(--red) #181817}
+  .landing-scroll::-webkit-scrollbar{width:8px}
+  .landing-scroll::-webkit-scrollbar-track{background:#181817}
+  .landing-scroll::-webkit-scrollbar-thumb{background:var(--red)}
+  .landing-scroll:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  .landing-scroll img{display:block;width:100%;height:auto}
+  .landing-prog{height:2px;background:var(--line)}
+  .landing-prog span{display:block;height:100%;width:0;background:var(--red);transition:width .15s linear}
+  .landing-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;margin-top:10px;color:var(--grey)}
+  .landing-top{color:var(--white);font-family:var(--font-m);font-size:12px;letter-spacing:.14em;
+    display:inline-flex;align-items:center;gap:8px;transition:color .25s}
+  .landing-top:hover{color:var(--red)}
+
+  .next-proj{display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;
+    margin:clamp(48px,7vw,84px) 0 clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-top:30px;text-align:left}
+  .next-proj .k{color:var(--grey)}
+  .next-proj .t{font-size:clamp(30px,6vw,64px);font-weight:900;line-height:1.15;overflow-wrap:break-word}
+  /* 與首頁磚塊右下角同款加號：hover／focus 旋轉 90 度並變紅 */
+  .next-proj .plus{flex:none;font-size:clamp(40px,4.6vw,68px);font-weight:700;line-height:1;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1),color .25s}
+  .next-proj:hover .plus,.next-proj:focus-visible .plus{transform:rotate(90deg);color:var(--red)}
+
+  /* ---------- lightbox ---------- */
+  .lightbox{position:fixed;inset:0;z-index:180;background:rgba(5,5,5,.985);display:none;flex-direction:column;
+    padding:18px var(--pad) max(26px,calc(env(safe-area-inset-bottom,0px) + var(--bottom-padding,0px)))}
+  .lightbox.open{display:flex}
+  .lb-bar{display:flex;justify-content:space-between;align-items:center;color:var(--grey)}
+  .lb-close{color:var(--white);font-family:var(--font-m);font-size:13px;letter-spacing:.14em;display:inline-flex;gap:10px;align-items:center}
+  .lb-close .x{font-size:24px}
+  /* 舞台列高鎖定 minmax(0,1fr)，圖片寬高 auto＋max 限制等比縮放：
+     直式圖以高度為準、橫式圖以寬度為準，永遠完整呈現不裁切（計數與按鈕在舞台外，已扣除） */
+  .lb-stage{flex:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+    place-items:center;min-height:0;padding:18px 0}
+  .lb-stage img{width:auto;height:auto;max-width:min(92vw,100%);max-height:min(88dvh,100%);object-fit:contain}
+  /* 燈箱不放描述圖說，下方只留前後切換按鈕分置兩端 */
+  .lb-foot{display:flex;align-items:center;justify-content:space-between;gap:18px}
+
+  /* reveal on scroll */
+  .rv{opacity:0;transform:translateY(38px);transition:opacity .85s cubic-bezier(.2,.8,.2,1),transform .85s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .nav-links{display:none}
+    .burger{display:inline-flex}
+    .hero-meta{grid-template-columns:1fr 1fr}
+    .scroll-cue{display:none}
+    .detail-hero .frame img{object-position:var(--pos-m,var(--pos,50% 50%))}
+    .card-info{right:calc(var(--pad) + 52px);bottom:24px}
+    /* 8.8vw 讓八個字的標題（如世新圖傳新生手冊、坎城影展折頁海報）剛好一行不掉字 */
+    .card-info h3{font-size:clamp(29px,8.8vw,40px)}
+    .card-meta{margin-top:10px;letter-spacing:.24em;font-size:12px}
+    .card-arr{bottom:20px;font-size:40px}
+    .svc-in{grid-template-columns:1fr;padding-left:4px}
+    .about-grid,.contact-grid{grid-template-columns:1fr}
+    .about-photo img{aspect-ratio:891/959}
+    form{grid-template-columns:1fr}
+    .detail-meta{grid-template-columns:1fr 1fr;gap:26px 32px;padding-block:22px}
+    .detail-meta .v{font-size:16px}
+    .detail-sec{padding-top:44px}
+    .hero-sub{flex-direction:column;align-items:flex-start}
+    /* 手機：照片放大靠右，本人剪影在標題右上方，頭頂不被導覽列切掉 */
+    .hero-img{top:4%;width:125%;height:96%;object-position:40% 18%;
+      -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36%);mask-image:linear-gradient(90deg,transparent 0,#000 36%)}
+    .hero::after{background:linear-gradient(90deg,rgba(10,10,10,.78),rgba(10,10,10,.28) 70%),linear-gradient(0deg,rgba(10,10,10,.95),rgba(10,10,10,.25) 55%,transparent 78%)}
+    h1 .zh{text-shadow:0 3px 26px rgba(0,0,0,.9),0 0 4px rgba(0,0,0,.8)}
+    .detail-hero .frame{aspect-ratio:7/5}
+    /* 手機圖集：寬圖整列；直式分圖維持三張並排，一般圖兩欄 */
+    .gal-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+    .gal-grid.has-portrait{grid-template-columns:repeat(3,1fr);gap:6px}
+    .gal-grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    .gal-grid.cols-1{grid-template-columns:1fr}
+    .gal-zoom{width:28px;height:28px;right:7px;bottom:7px;font-size:13px}
+    .slide-stage{height:clamp(300px,88vw,460px)}
+    .slide-ctl .car-btn{width:44px;height:44px}
+    .slide-cap{font-size:12.5px}
+    .landing-head,.landing-scroll,.landing-prog,.landing-foot{width:86%}
+    .landing-hint{font-size:13.5px}
+  }
+  /* 主視覺照片依比例微調（接續上方寬度公式）：
+     偏窄桌機／平板橫式（≤1.45）焦點右移，避免主體被推到最右、右側人物被切半；
+     超寬（≥2.1）上下裁切變多，焦點上移保留頭頂與光暈 */
+  @media (min-width:901px) and (max-aspect-ratio:29/20){
+    .hero-img{object-position:12% 18%}
+  }
+  @media (min-aspect-ratio:21/10){
+    .hero-img{object-position:6% 8%}
+  }
+  /* 平板直式：照片不再放大到主體偏左，頭部回到畫面中央偏右、標題上方 */
+  @media (min-width:601px) and (max-width:900px) and (min-aspect-ratio:3/5) and (max-aspect-ratio:1/1){
+    .hero-img{width:112%;object-position:32% 18%;
+      -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 32%);mask-image:linear-gradient(90deg,transparent 0,#000 32%)}
+  }
+  /* 手機／小平板橫式：主體靠右、頭頂避開導覽列（原本主體偏左、頭髮被導覽列壓住） */
+  @media (max-width:1024px) and (max-height:540px) and (min-aspect-ratio:13/10){
+    .hero-img{top:9%;right:0;width:74%;height:91%;object-position:5% 6%;
+      -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+  }
+  /* 矮視窗桌機（分割畫面／1366×640 等）：照片下移，頭頂不被固定導覽列切到 */
+  @media (min-width:901px) and (max-height:640px){
+    .hero-img{top:52px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+    html{scroll-behavior:auto}
+    .rv{opacity:1;transform:none}
+    h1 .row>span{transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header>
+  <nav class="nav" aria-label="主導覽">
+    <a class="logo" href="#/" aria-label="Mr.Ben 回到首頁">MR.BEN<sup>®</sup></a>
+    <div class="nav-links">
+      <a href="#/" data-nav="home"><i>01</i>HOME</a>
+      <a href="#/services" data-nav="services"><i>02</i>SERVICES</a>
+      <a href="#/about" data-nav="about"><i>03</i>ABOUT</a>
+      <a href="#/contact" data-nav="contact"><i>04</i>CONTACT</a>
+    </div>
+    <button class="burger" id="burger" aria-label="開啟選單" aria-expanded="false">MENU<span></span></button>
+  </nav>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="選單">
+  <button class="menu-close" id="menuClose">CLOSE <span aria-hidden="true">✕</span></button>
+  <a href="#/"><i>01</i>HOME<small>首頁</small></a>
+  <a href="#/services"><i>02</i>SERVICES<small>專長</small></a>
+  <a href="#/about"><i>03</i>ABOUT<small>關於我</small></a>
+  <a href="#/contact"><i>04</i>CONTACT<small>聯絡</small></a>
+  <p class="menu-foot mono">Mr.Ben — Design / Film / Planning</p>
+</div>
+
+<main id="top">
+  <!-- ================= PAGE: HOME（主視覺＋過往作品） ================= -->
+  <div class="page active" data-page="home" id="page-home" tabindex="-1" aria-label="首頁">
+  <!-- HERO -->
+  <div class="hero">
+    <img class="hero-img" id="heroImg" src="" data-img="0" alt="拍攝現場：Mr.Ben 站在大型圓形柔光燈前，逆光成剪影，身旁有工作人員與攝影器材" />
+    <div class="hero-in">
+      <p class="hero-tag mono"><span class="dot"></span>Portfolio — 個人作品集</p>
+      <h1>
+        <span class="row"><span class="big">MR.</span></span>
+        <span class="row"><span class="big stroke">BEN</span><span class="zh">作品集</span></span>
+      </h1>
+      <p class="hero-sub"><span class="hs-a">像歌手寫歌一樣，</span><span class="hs-b">用<span class="rot" aria-live="polite"><b id="rotWord">設計</b></span>來說話。</span></p>
+    </div>
+    <div class="hero-meta">
+      <div><p class="k mono">01 — Design</p><p class="v">設計</p></div>
+      <div><p class="k mono">02 — Film</p><p class="v">影像</p></div>
+      <div><p class="k mono">03 — Planning</p><p class="v">企劃</p></div>
+      <button type="button" class="scroll-cue mono" id="scrollCue" aria-label="捲動到作品區">Scroll<span class="arr" aria-hidden="true">↓</span></button>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq1"></div></div>
+
+  <!-- ================= WORK ================= -->
+  <section id="work">
+    <div class="sec-head rv">
+      <h2 class="sec-title">Work<span class="zh">作品</span></h2>
+      <p class="sec-idx mono"><b>01</b>Selected Works</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="作品分類篩選"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+  </div><!-- /page-home -->
+
+  <!-- ================= PAGE: SERVICES（專長） ================= -->
+  <div class="page" data-page="services" id="page-services" tabindex="-1" aria-label="專長">
+  <section id="services">
+    <div class="sec-head rv">
+      <h2 class="sec-title">Services<span class="zh">專長</span></h2>
+      <p class="sec-idx mono"><b>02</b>What I Do</p>
+    </div>
+    <div class="svc" id="svc"></div>
+  </section>
+  </div><!-- /page-services -->
+
+  <!-- ================= PAGE: ABOUT（關於我） ================= -->
+  <div class="page" data-page="about" id="page-about" tabindex="-1" aria-label="關於我">
+  <section id="about" class="about">
+    <div class="sec-head rv">
+      <h2 class="sec-title">About<span class="zh">關於我</span></h2>
+      <p class="sec-idx mono"><b>03</b>About Me</p>
+    </div>
+    <div class="about-grid">
+      <figure class="about-photo rv">
+        <img src="" data-img="1" alt="Mr.Ben 穿著棒球外套，站在貼滿照片與紅線的白牆前，露出驚訝表情" />
+        <span class="vert">MR.BEN — SINCE THE FIRST FRAME</span>
+        <figcaption class="mono"><span>Fig.01 — Mr.Ben</span><span>New Taipei, Taiwan</span></figcaption>
+      </figure>
+      <div class="rv">
+        <p class="about-lead">Create like a child.<br/><span class="hl">Edit like a scientist.</span></p>
+        <p class="about-txt"><b>Mr.Ben</b>，生於<b>2007年</b>，居住於<b>台灣新北市</b>，目前就讀<b>世新大學圖文傳播學系</b>。擅長並持續精進<b>設計</b>、<b>影像創作</b>、<b>後製剪輯</b>與<b>品牌企劃發想</b>。</p>
+        <p class="about-txt">擅長工具有 <b>Adobe Illustrator</b>、<b>Photoshop</b>、<b>InDesign</b> 與 <b>DaVinci Resolve</b>。創作的時候<b>像小孩一樣亂玩</b>，收尾的時候<b>像科學家一樣精準</b>。比起把事情做得安全，更期待參與到一些<b>最瘋狂好玩的合作</b>：越是沒做過的題目，越想接下來試試看。如果你手邊正好有一個這樣的想法，歡迎聯絡。</p>
+        <a class="about-cta" href="#/contact">聊聊你的想法<span class="arr" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee dark rev" aria-hidden="true"><div class="mq-track" id="mq2"></div></div>
+  </div><!-- /page-about -->
+
+  <!-- ================= PAGE: CONTACT（聯絡） ================= -->
+  <div class="page" data-page="contact" id="page-contact" tabindex="-1" aria-label="聯絡">
+  <section id="contact">
+    <div class="sec-head rv">
+      <h2 class="sec-title">Contact<span class="zh">聯絡</span></h2>
+      <p class="sec-idx mono"><b>04</b>Let's Talk</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <a class="c-row" href="mailto:yaosam59@gmail.com">
+          <div><span class="k">Email / 電子郵件</span><span class="v">yaosam59@gmail.com</span></div>
+          <span class="arr" aria-hidden="true">↗</span>
+        </a>
+        <a class="c-row" href="https://www.instagram.com/sam_hsiao_omg/" target="_blank" rel="noopener noreferrer">
+          <div><span class="k">Instagram</span><span class="v">@sam_hsiao_omg</span></div>
+          <span class="arr" aria-hidden="true">↗</span>
+        </a>
+        <a class="c-row" href="https://www.youtube.com/@mrbentherealone" target="_blank" rel="noopener noreferrer">
+          <div><span class="k">YouTube</span><span class="v">@mrbentherealone</span></div>
+          <span class="arr" aria-hidden="true">↗</span>
+        </a>
+        <p class="c-note">不管是設計、影像還是企劃的需求——尤其是那種瘋狂好玩的——都歡迎直接寫信或私訊我。也可以先用表單整理你的需求，產生一段可以直接寄出的詢問內容。</p>
+      </div>
+      <form id="cform" novalidate>
+        <div class="field" data-f="name">
+          <label for="f-name">Name / 你的名字 <b>*</b></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="怎麼稱呼你" />
+          <p class="msg">請填寫你的名字。</p>
+        </div>
+        <div class="field" data-f="email">
+          <label for="f-email">Email / 回覆信箱 <b>*</b></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+          <p class="msg">請填寫有效的電子郵件地址。</p>
+        </div>
+        <div class="field" data-f="type">
+          <label id="lbl-type">Type / 需求類型 <b>*</b></label>
+          <div class="dd" data-dd>
+            <input type="hidden" name="type" value="" />
+            <button type="button" class="dd-btn is-placeholder" id="f-type" aria-haspopup="listbox" aria-expanded="false" aria-controls="f-type-list" aria-labelledby="lbl-type f-type">
+              <span class="dd-val">請選擇</span>
+              <svg class="dd-chev" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 1l5 5 5-5" stroke="currentColor" fill="none" stroke-width="2"/></svg>
+            </button>
+            <ul class="dd-list" id="f-type-list" role="listbox" aria-labelledby="lbl-type" tabindex="-1">
+              <li role="option" id="f-type-opt-0" data-value="" aria-selected="true"><span>請選擇</span><span class="dd-check" aria-hidden="true">✓</span></li>
+              <li role="option" id="f-type-opt-1" data-value="海報／主視覺設計" aria-selected="false"><span>海報／主視覺設計</span><span class="dd-check" aria-hidden="true">✓</span></li>
+              <li role="option" id="f-type-opt-2" data-value="品牌識別" aria-selected="false"><span>品牌識別</span><span class="dd-check" aria-hidden="true">✓</span></li>
+              <li role="option" id="f-type-opt-3" data-value="社群視覺" aria-selected="false"><span>社群視覺</span><span class="dd-check" aria-hidden="true">✓</span></li>
+              <li role="option" id="f-type-opt-4" data-value="短片／MV" aria-selected="false"><span>短片／MV</span><span class="dd-check" aria-hidden="true">✓</span></li>
+              <li role="option" id="f-type-opt-5" data-value="活動紀錄／側拍" aria-selected="false"><span>活動紀錄／側拍</span><span class="dd-check" aria-hidden="true">✓</span></li>
+              <li role="option" id="f-type-opt-6" data-value="訪談影片" aria-selected="false"><span>訪談影片</span><span class="dd-check" aria-hidden="true">✓</span></li>
+              <li role="option" id="f-type-opt-7" data-value="剪輯後製" aria-selected="false"><span>剪輯後製</span><span class="dd-check" aria-hidden="true">✓</span></li>
+              <li role="option" id="f-type-opt-8" data-value="品牌企劃" aria-selected="false"><span>品牌企劃</span><span class="dd-check" aria-hidden="true">✓</span></li>
+              <li role="option" id="f-type-opt-9" data-value="內容企劃" aria-selected="false"><span>內容企劃</span><span class="dd-check" aria-hidden="true">✓</span></li>
+              <li role="option" id="f-type-opt-10" data-value="社群經營規劃" aria-selected="false"><span>社群經營規劃</span><span class="dd-check" aria-hidden="true">✓</span></li>
+              <li role="option" id="f-type-opt-11" data-value="提案簡報" aria-selected="false"><span>提案簡報</span><span class="dd-check" aria-hidden="true">✓</span></li>
+              <li role="option" id="f-type-opt-12" data-value="設計＋影像＋企劃整合" aria-selected="false"><span>設計＋影像＋企劃整合</span><span class="dd-check" aria-hidden="true">✓</span></li>
+              <li role="option" id="f-type-opt-13" data-value="其他／還不確定" aria-selected="false"><span>其他／還不確定</span><span class="dd-check" aria-hidden="true">✓</span></li>
+            </ul>
+          </div>
+          <p class="msg">請選擇需求類型。</p>
+        </div>
+        <div class="field" data-f="budget">
+          <label id="lbl-budget">Budget / 預算範圍</label>
+          <div class="dd" data-dd>
+            <input type="hidden" name="budget" value="" />
+            <button type="button" class="dd-btn is-placeholder" id="f-budget" aria-haspopup="listbox" aria-expanded="false" aria-controls="f-budget-list" aria-labelledby="lbl-budget f-budget">
+              <span class="dd-val">先不填</span>
+              <svg class="dd-chev" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 1l5 5 5-5" stroke="currentColor" fill="none" stroke-width="2"/></svg>
+            </button>
+            <ul class="dd-list" id="f-budget-list" role="listbox" aria-labelledby="lbl-budget" tabindex="-1">
+              <li role="option" id="f-budget-opt-0" data-value="" aria-selected="true"><span>先不填</span><span class="dd-check" aria-hidden="true">✓</span></li>
+              <li role="option" id="f-budget-opt-1" data-value="NT$3,000 以下" aria-selected="false"><span>NT$3,000 以下</span><span class="dd-check" aria-hidden="true">✓</span></li>
+              <li role="option" id="f-budget-opt-2" data-value="NT$3,000–10,000" aria-selected="false"><span>NT$3,000–10,000</span><span class="dd-check" aria-hidden="true">✓</span></li>
+              <li role="option" id="f-budget-opt-3" data-value="NT$10,000–30,000" aria-selected="false"><span>NT$10,000–30,000</span><span class="dd-check" aria-hidden="true">✓</span></li>
+              <li role="option" id="f-budget-opt-4" data-value="NT$30,000–80,000" aria-selected="false"><span>NT$30,000–80,000</span><span class="dd-check" aria-hidden="true">✓</span></li>
+              <li role="option" id="f-budget-opt-5" data-value="NT$80,000 以上" aria-selected="false"><span>NT$80,000 以上</span><span class="dd-check" aria-hidden="true">✓</span></li>
+              <li role="option" id="f-budget-opt-6" data-value="還沒確定，想先聊聊" aria-selected="false"><span>還沒確定，想先聊聊</span><span class="dd-check" aria-hidden="true">✓</span></li>
+            </ul>
+          </div>
+          <p class="msg"></p>
+        </div>
+        <div class="field full" data-f="message">
+          <label for="f-msg">Message / 想做什麼 <b>*</b></label>
+          <textarea id="f-msg" name="message" placeholder="簡單說說你的需求：想做什麼、希望什麼時候完成、有沒有參考的風格……（至少 10 個字）"></textarea>
+          <p class="msg">請多寫一點需求內容（至少 10 個字），我比較好判斷怎麼幫你。</p>
+        </div>
+        <button class="submit" type="submit"><span>產生詢問內容</span><span class="arr" aria-hidden="true">↗</span></button>
+        <div class="form-out" id="formOut" aria-live="polite">
+          <h4><span>✓</span> 整理好了，這段可以直接寄出</h4>
+          <pre id="formText"></pre>
+          <div class="row">
+            <a class="copy-btn" id="mailBtn" href="mailto:yaosam59@gmail.com">用 Email 寄出 ↗</a>
+            <button class="copy-btn" type="button" id="copyBtn">複製詢問內容</button>
+            <span class="hint" id="copyHint">直接寄出，或複製後貼到 Instagram 私訊。</span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+  </div><!-- /page-contact -->
+</main>
+
+<footer>
+  <p class="foot-big" aria-hidden="true">MR.<b>BEN</b>®</p>
+  <div class="foot-bar mono">
+    <span>© 2026 Mr.Ben — Design / Film / Planning</span>
+    <div class="foot-right">
+      <div class="foot-social">
+        <a href="https://www.instagram.com/sam_hsiao_omg/" target="_blank" rel="noopener noreferrer" aria-label="Instagram：@sam_hsiao_omg（新分頁開啟）" title="Instagram @sam_hsiao_omg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@mrbentherealone" target="_blank" rel="noopener noreferrer" aria-label="YouTube：@mrbentherealone（新分頁開啟）" title="YouTube @mrbentherealone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.3v5.4L15 12z" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+      <button type="button" class="to-top" id="toTop">Back to top ↑</button>
+    </div>
+  </div>
+</footer>
+
+<!-- project detail -->
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="作品介紹">
+  <div class="detail-bar">
+    <span class="mono" id="detailCrumb">Work / 作品</span>
+    <button class="detail-close" id="detailClose">CLOSE <span class="x" aria-hidden="true">✕</span></button>
+  </div>
+  <div id="detailBody"></div>
+</div>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片燈箱">
+  <div class="lb-bar">
+    <span class="mono" id="lbCount">1 / 3</span>
+    <button class="lb-close" id="lbClose">CLOSE <span class="x" aria-hidden="true">✕</span></button>
+  </div>
+  <div class="lb-stage" id="lbStage"></div>
+  <div class="lb-foot">
+    <button class="car-btn" id="lbPrev" aria-label="上一張">←</button>
+    <button class="car-btn" id="lbNext" aria-label="下一張">→</button>
+  </div>
+</div>
+
+<script src="img-1.js"></script>
+<script src="img-2.js"></script>
+<script src="img-3.js"></script>
+<script src="img-4.js"></script>
+<script src="img-5.js"></script>
+<script>document.querySelectorAll("[data-img]").forEach(function(e){e.src=window.__IMG[+e.dataset.img];});</script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, c){ return (c||document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  /* ---------- data：作品 ---------- */
+  var WORKS = [
+    { id:"shugc-34th", cat:"design", catZh:"設計",
+      title:"世新圖傳系學會主視覺貼文", en:"SHUGC 34th Main Visual Post",
+      year:"2026", role:"主視覺設計",
+      meta4k:"Client / 委託單位", meta4v:"世新圖傳系學會 34 屆",
+      cover:{src:window.__IMG[2], srcM:window.__IMG[3], pos:"50% 50%", posM:"50% 50%",
+        alt:"世新圖傳系學會 34 屆主視覺置中填滿：藍天草地土炮拼貼滿版，GC 34th 字標在畫面正中央，左側鴿子 Larry 與右側復古介紹視窗左右對稱"},
+      intro:"為世新圖傳34屆系學會設計的主視覺提案，以2000年代初的網路生態為起點，將當時人們因對科技興起的好奇心，所溢出的那無處安放的創作慾用土炮視覺呈現出來。連結圖傳系所代表的創意無限，以及突破既定框架的野心，恣意將腦內世界藉由設計重現出來。",
+      gallery:[
+        { src:window.__IMG[4], wide:true, cap:"主視覺全景 — 三圖連成的完整畫面",
+          alt:"世新圖傳系學會 34 屆主視覺全景：藍天草地土炮拼貼，左側鴿子 Larry、中央 GC 34th 字標、右側復古介紹視窗" },
+        { src:window.__IMG[5], portrait:true, cap:"左圖 — Larry，your best friend",
+          alt:"左圖：戴金鍊、穿帆布鞋的鴿子 Larry，綠色 INTRODUCE 字樣、藍天與草地拼貼" },
+        { src:window.__IMG[6], portrait:true, cap:"中圖 — SHU GC 34th 主標",
+          alt:"中圖：紅色爆裂底上的 GC 34th 漸層字標，周圍拼貼大腦、眼球、骷髏與舊電腦" },
+        { src:window.__IMG[7], portrait:true, cap:"右圖 — 系學會介紹視窗",
+          alt:"右圖：復古視窗介面寫著世新圖傳系學會34屆的形容詞、名詞與動詞定義" }
+      ] },
+    { id:"shugc-handbook", cat:"design", catZh:"設計", gallerySplit:true,
+      title:"世新圖傳新生手冊", en:"SHUGC 34th Freshman Handbook",
+      year:"2026", role:"手冊編排、視覺設計",
+      meta4k:"Format / 形式", meta4v:"新生手冊・20 頁",
+      cover:{src:window.__IMG[8], pos:"50% 60%", posM:"15% 60%",
+        alt:"世新圖傳新生手冊封面裁切：藍底上漂浮的太空人與堆疊的復古電腦，掃描框標記著電腦細節"},
+      intro:"為世新圖傳115學年度新生所設計的新生手冊，介紹了圖傳系上的組織和即將舉辦的活動等，也包含學校校園和周邊區域的交通地圖，帶領新生迎接大學生活。封面設計以太空漂泊的情境為發想，將新生比喻成跨越到新維度的太空人，將深入探索過去未曾觸及的世界，並以掃描框作為主導元素，具象化試著熟悉、融入周遭環境的心理狀態。",
+      gallery:[
+        { src:window.__IMG[9], half:true, cap:"封面 — DRIFTING INTO A NEW WORLD",
+          alt:"手冊封面：藍底大字 DRIFTING INTO A NEW WORLD，太空人漂浮在堆疊的復古電腦旁，掃描框標記細節" },
+        { src:window.__IMG[10], half:true, cap:"p.01 — New Message Notification",
+          alt:"第 1 頁：藍底訊息通知頁面，寫給新生的四點指南" },
+        { src:window.__IMG[11], wide:true, cap:"p.02–03 — WELCOME TO SHIH HSIN GRAPHIC COMMUNICATION",
+          alt:"第 2 至 3 頁跨頁：藍底大字歡迎來到世新圖文傳播，周圍是黑白建築與人物拼貼" },
+        { src:window.__IMG[12], wide:true, cap:"p.04–05 — 目錄・幹部的話",
+          alt:"第 4 至 5 頁跨頁：左頁手冊目錄，右頁幹部的話與幹部人像拼貼" },
+        { src:window.__IMG[13], wide:true, cap:"p.06–07 — 這是公關・這是活動",
+          alt:"第 6 至 7 頁跨頁：公關與活動幹部介紹，藍底人像拼貼" },
+        { src:window.__IMG[14], wide:true, cap:"p.08–09 — 這是美宣（人比較多）",
+          alt:"第 8 至 9 頁跨頁：美宣幹部介紹，多位幹部人像拼貼" },
+        { src:window.__IMG[15], wide:true, cap:"p.10–11 — 這是總務・這是媒體",
+          alt:"第 10 至 11 頁跨頁：總務與媒體幹部介紹，藍底人像拼貼" },
+        { src:window.__IMG[16], wide:true, cap:"p.12–13 — 重要活動",
+          alt:"第 12 至 13 頁跨頁：重要活動介紹，含茶會、制服日、宿營與系烤的照片拼貼" },
+        { src:window.__IMG[17], wide:true, cap:"p.14–15 — 世新地圖・交通資訊",
+          alt:"第 14 至 15 頁跨頁：世新校園與周邊地圖，右側交通資訊" },
+        { src:window.__IMG[18], wide:true, cap:"p.16–17 — 系上組織",
+          alt:"第 16 至 17 頁跨頁：系上組織介紹，含系排與圖傳影像工作坊照片" },
+        { src:window.__IMG[19], wide:true, cap:"p.18–19 — 關於系費",
+          alt:"第 18 至 19 頁跨頁：關於系費的問答說明" },
+        { src:window.__IMG[20], half:true, cap:"p.20 — 官方社群 QR Code",
+          alt:"第 20 頁：藍底頁面，官方社群與系學會的四個 QR Code" },
+        { src:window.__IMG[21], half:true, cap:"封底 — SHUGC",
+          alt:"手冊封底：藍底重複 SHUGC 字樣與太空艙插圖，掃描框標記細節" }
+      ] },
+    { id:"the-conversation", cat:"film", catZh:"影像",
+      title:"THE CONVERSATION", en:"CREATIVE SHORT FILM",
+      year:"2026", role:"導演、攝影指導、演員、剪接後製",
+      meta4k:"Format / 形式", meta4v:"創意短片・1 分 59 秒",
+      video:{ youtube:"xbOQiCYE71Y" },
+      cover:{src:window.__IMG[22], pos:"50% 22%", posM:"50% 22%",
+        alt:"THE CONVERSATION 劇照：兩人並排坐在草地上，黑衣與白衣的背影望向遠方建築"},
+      intro:"個人創作，嘗試在時長的限制下，藉由角色的對話描繪一個能讓人會心一笑的日常故事。" },
+    { id:"the-playlist-of-genz", cat:"planning", catZh:"企劃", gallerySplit:true,
+      title:"THE PLAYLIST OF GENZ", en:"A INDEPENDENT MUSIC MEDIA",
+      year:"2026", role:"品牌建構、視覺設計、雜誌編輯、廣告規劃",
+      meta4k:"Format / 形式", meta4v:"實體雜誌・廣告落地頁",
+      cover:{src:window.__IMG[23], pos:"50% 44%", posM:"38% 44%",
+        alt:"THE PLAYLIST OF GENZ 實體雜誌立在投影機上：橘色刊名下，戴帽子的棕熊趴在藍色單車上，旁邊立著白色電吉他"},
+      intro:[
+        "The Playlist of GenZ是一個獨立音樂媒體/雜誌品牌，主要內容包括與各個曲風類型的聽眾、創作者進行深度對談，並將對談以文字記錄後，結合設計、攝影出版成實體刊物，此外也包含創作者推薦、作品解析、演出鑑賞等內容。",
+        "品牌旨在盡力保留訪談的原始對話，讓閱讀體驗像坐在真實的對談中，希望藉此方式，深入那些藏在音樂背後的故事，從音樂認識人，也從人重新認識音樂。",
+        "此頁包括雜誌實體內容，以及為品牌設計的廣告落地頁。"
+      ],
+      /* 落地頁長圖切成 10 段一般尺寸圖片（960 寬）在捲動框內無縫接續，
+         避免單張超長圖（1280×21040）被發布圖像檢查拒絕（#055） */
+      landing:{ alt:"THE PLAYLIST OF GENZ 廣告落地頁長圖：黃底黑字版面依序介紹品牌主張、音樂類型、實體刊物預覽與創刊號通知",
+        segs:[
+          {src:window.__IMG[24], h:1448},
+          {src:window.__IMG[25], h:2183},
+          {src:window.__IMG[26], h:1587},
+          {src:window.__IMG[27], h:1511},
+          {src:window.__IMG[28], h:1401},
+          {src:window.__IMG[29], h:1196},
+          {src:window.__IMG[30], h:1639},
+          {src:window.__IMG[31], h:2147},
+          {src:window.__IMG[32], h:1444},
+          {src:window.__IMG[33], h:1224}
+        ] },
+      photos:[
+        { src:window.__IMG[34], w:1800, h:1200, cap:"實體刊物 — 封面與白板塗鴉",
+          alt:"雙手把 THE PLAYLIST OF GENZ 實體雜誌封面貼在白板中央，白板上畫著兩張驚訝的人臉塗鴉與指向雜誌的箭頭" },
+        { src:window.__IMG[35], w:1800, h:1200, cap:"實體刊物 — K-POP / IDOL 跨頁",
+          alt:"雙手把雜誌 K-POP / IDOL 黃底跨頁貼在白板上，旁邊畫著一張大聲喊叫的人臉塗鴉" },
+        { src:window.__IMG[36], w:1800, h:1200, cap:"實體刊物 — 封底、封面與熊塗鴉",
+          alt:"雙手展開雜誌封底與封面貼在白板上，左側畫著一隻抱胸的熊塗鴉" },
+        { src:window.__IMG[37], w:1800, h:1200, cap:"實體刊物 — GARAGE ROCK / INDIE ROCK 跨頁",
+          alt:"雜誌 GARAGE ROCK / INDIE ROCK 米底紅字跨頁攤開放在木紋桌面上，中央是抱著白色電吉他的人物照片" },
+        { src:window.__IMG[38], w:763, h:1144, portrait:true, cap:"實體刊物 — J-ROCK / J-POP 與滅火器",
+          alt:"雜誌 J-ROCK / J-POP 紅色跨頁靠在牆角的滅火器上，上方牆面貼著滅火器標示牌" },
+        { src:window.__IMG[39], w:1800, h:1200, cap:"實體刊物 — HIP-HOP / R&B / ALTERNATIVE 訪談跨頁",
+          alt:"雜誌 HIP-HOP / R&B / ALTERNATIVE 藍底訪談跨頁攤開放在木紋桌面上，左頁是唱片散落一地的照片，右頁是對話文字與收藏照片" },
+        { src:window.__IMG[40], w:1799, h:1200, cap:"實體刊物 — GARAGE ROCK / INDIE ROCK 訪談跨頁",
+          alt:"雜誌 GARAGE ROCK / INDIE ROCK 米底訪談跨頁攤開放在木紋桌面上，上半是對話文字，下半是躺在床上抱著白色電吉他的人物照片" },
+        { src:window.__IMG[41], w:1463, h:975, cap:"實體刊物 — THE PLAYLIST OF GENZ / WHICH GENRE 拼貼跨頁",
+          alt:"雜誌黑底白字拼貼跨頁攤開放在木紋桌面上，THE PLAYLIST OF GENZ 與 WHICH GENRE 大字之間嵌滿訪談現場照片" },
+        { src:window.__IMG[42], w:1800, h:1200, cap:"實體刊物 — J-POP / J-ROCK 訪談跨頁",
+          alt:"雜誌 J-POP / J-ROCK 紅底訪談跨頁攤開放在木紋桌面上，上頁是推薦專輯的對話文字，下頁是手持專輯遮住臉的人物照片與三個 QR Code" },
+        { src:window.__IMG[43], w:1200, h:1800, portrait:true, cap:"實體刊物 — 封面與綠色塑膠桶",
+          alt:"一隻手拿著 THE PLAYLIST OF GENZ 實體雜誌封面，靠在綠色塑膠桶蓋旁，橘色刊名下是戴帽子的棕熊、藍色單車與白色電吉他" },
+        { src:window.__IMG[44], w:1200, h:1800, portrait:true, cap:"實體刊物 — 高舉封面",
+          alt:"教室裡一人背著另一人，高舉 THE PLAYLIST OF GENZ 實體雜誌封面並指向它，天花板是白綠相間的方格" }
+      ],
+      gallery:[
+        { src:window.__IMG[45], half:true, cap:"封面 — THE PLAYLIST OF GENZ 2026.06",
+          alt:"雜誌封面：橘色刊名 THE PLAYLIST OF GENZ，戴帽子的棕熊趴在藍色單車上，白色電吉他與唱片陳列在前景" },
+        { src:window.__IMG[46], cap:"p.01 — WHICH / GENRE 扉頁",
+          alt:"扉頁：黑底重複 THE PLAYLIST OF GENZ 與 WHICH / GENRE 字樣，拼貼項鍊、眼鏡與衣物照片" },
+        { src:window.__IMG[47], wide:true, cap:"p.02–03 — 目錄・引言",
+          alt:"目錄與引言跨頁：左頁列出四個音樂類型專欄，右頁是寫給熱愛音樂者的引言" },
+        { src:window.__IMG[48], wide:true, cap:"p.04–05 — K-POP / IDOL with Jack",
+          alt:"K-POP / IDOL 章節頁：黃底黑字標題，下方是手持偶像小卡的照片" },
+        { src:window.__IMG[49], wide:true, cap:"p.06–07 — K-POP / IDOL 訪談",
+          alt:"K-POP / IDOL 訪談跨頁：黃底對話文字與收藏照片" },
+        { src:window.__IMG[50], wide:true, cap:"p.08–09 — K-POP / IDOL 訪談・專輯推薦",
+          alt:"K-POP / IDOL 訪談續頁：黃底對話文字、QR Code 與人物照片" },
+        { src:window.__IMG[51], wide:true, cap:"p.10–11 — HIP-HOP / R&B / ALTERNATIVE with Sam",
+          alt:"HIP-HOP / R&B / ALTERNATIVE 章節頁：藍底白字標題，右側是唱片與收藏散落一地的照片" },
+        { src:window.__IMG[52], wide:true, cap:"p.12–13 — HIP-HOP / R&B / ALTERNATIVE 訪談",
+          alt:"HIP-HOP / R&B / ALTERNATIVE 訪談跨頁：藍底對話文字與收藏照片拼貼" },
+        { src:window.__IMG[53], wide:true, cap:"p.14–15 — HIP-HOP / R&B / ALTERNATIVE 訪談・專輯推薦",
+          alt:"HIP-HOP / R&B / ALTERNATIVE 訪談續頁：藍底對話文字與唱片照片" },
+        { src:window.__IMG[54], wide:true, cap:"p.16–17 — J-ROCK / J-POP with Gary",
+          alt:"J-ROCK / J-POP 章節頁：紅色斜切版面與抱著白色電吉他的人物照片" },
+        { src:window.__IMG[55], wide:true, cap:"p.18–19 — J-ROCK / J-POP 訪談",
+          alt:"J-ROCK / J-POP 訪談跨頁：黑紅版面、直式對話文字與吉他照片" },
+        { src:window.__IMG[56], wide:true, cap:"p.20–21 — J-ROCK / J-POP 訪談・專輯推薦",
+          alt:"J-ROCK / J-POP 訪談續頁：紅底對話文字、專輯照片與 QR Code" },
+        { src:window.__IMG[57], wide:true, cap:"p.22–23 — GARAGE ROCK / INDIE ROCK with Stephen",
+          alt:"GARAGE ROCK / INDIE ROCK 章節頁：米底紅字標題，中央是抱著吉他與藍色單車的人物照片" },
+        { src:window.__IMG[58], wide:true, cap:"p.24–25 — GARAGE ROCK / INDIE ROCK 訪談",
+          alt:"GARAGE ROCK / INDIE ROCK 訪談跨頁：米底對話文字，下方是躺在床上抱吉他的人物照片" },
+        { src:window.__IMG[59], wide:true, cap:"p.26–27 — GARAGE ROCK / INDIE ROCK 訪談・挖掘音樂",
+          alt:"GARAGE ROCK / INDIE ROCK 訪談續頁：人物與單車照片拼貼、對話文字與 QR Code" },
+        { src:window.__IMG[60], wide:true, cap:"p.28–29 — THE PLAYLIST OF GENZ / WHICH GENRE",
+          alt:"拼貼跨頁：白色大字 THE PLAYLIST OF GENZ 與 WHICH GENRE，字間嵌滿訪談現場照片" },
+        { src:window.__IMG[61], wide:true, cap:"p.30–31 — 人員名單 CREDITS",
+          alt:"人員名單跨頁：左頁列出總編輯、創意總監、攝影與受訪者，右頁是四位成員的人像照片" },
+        { src:window.__IMG[62], cap:"p.32 — 結尾頁：熊與單車",
+          alt:"結尾頁：白底中央貼著一張照片，戴帽子的棕熊趴在藍色單車上" },
+        { src:window.__IMG[63], half:true, cap:"封底 — The team behind THE PLAYLIST OF GENZ",
+          alt:"雜誌封底：黑底相框內四位成員與棕熊、藍色單車合照，上下寫著團隊與特別感謝文字" }
+      ] },
+    { id:"cannes-folding-poster", cat:"design", catZh:"設計", pairLead:true,
+      title:"坎城影展折頁海報", en:"FESTIVAL DE CANNES FOLDING POSTER",
+      year:"2026", role:"視覺設計、文案編排",
+      meta4k:"Format / 形式", meta4v:"折頁海報",
+      cover:{src:window.__IMG[64], srcM:window.__IMG[65], pos:"50% 50%", posM:"50% 50%",
+        alt:"坎城影展折頁海報封面：黑底左上 FESTIVAL DE CANNES SINCE 1946 字樣，右側監視器與橢圓框中的棕櫚葉標誌完整入鏡，楚門的黑色剪影走上完整的白色樓梯，伸手觸碰棕櫚葉框，四邊留有黑邊不貼邊"},
+      intro:[
+        "為2026第79屆的坎城影展所設計的折頁海報，正面是影展的介紹以及背後的歷史故事，讓觀眾能清楚了解影展的發展跟演變，背面則是為此屆影展設計的海報款式之一，為此折頁增添收藏性。",
+        "折頁封面的主視覺以電影《楚門的世界》作為主題，除了因為影展曾經於75屆也使用此電影用於海報設計外，電影結局主角楚門走出片場，脫離控制的畫面也和影展背後的歷史來源相呼應。",
+        "海報頁面的設計則取材於早期電影的卡司海報，陳列出79屆影展亞洲區有入圍主競賽單元的導演和演員，呼應時事外也別具紀念意義。"
+      ],
+      gallery:[
+        { src:window.__IMG[66], cap:"正面 — 展開全圖",
+          alt:"折頁正面展開全圖：黑底三欄版面，左欄 FESTIVAL DE CANNES SINCE 1946 與楚門走樓梯主視覺，中欄與右欄是影展介紹與歷史故事，上半部欄位倒置以便折疊閱讀" },
+        { src:window.__IMG[67], cap:"背面 — 卡司海報全圖",
+          alt:"折頁背面卡司海報全圖：黑底大字 FESTIVAL DE CANNES 2026，下方六格黑白人物肖像，底部列出導演與演員名單與 FOR THE FREEDOM" },
+        { src:window.__IMG[68], portrait:true, cap:"單頁 1 — 封面",
+          alt:"封面單頁：黑底大字 FESTIVAL DE CANNES SINCE 1946，下方監視器、橢圓框中的棕櫚葉，楚門剪影走上白色樓梯" },
+        { src:window.__IMG[69], portrait:true, cap:"單頁 2 — 法國南部的電影盛典",
+          alt:"單頁：標題法國南部的電影盛典，介紹文字下方是三位穿西裝人物的黑白照片，底部有棕櫚葉標誌" },
+        { src:window.__IMG[70], portrait:true, cap:"單頁 3 — 捍衛自由而生的歷史",
+          alt:"單頁：標題捍衛自由而生的歷史，影展誕生歷史的文字下方是早期影展的黑白照片" },
+        { src:window.__IMG[71], portrait:true, cap:"單頁 4 — 電影藝術的至高殊榮",
+          alt:"單頁：標題電影藝術的至高殊榮，獎項介紹文字下方是抱著獎座的人物黑白照片" },
+        { src:window.__IMG[72], portrait:true, cap:"單頁 5 — 12天的慶典內幕",
+          alt:"單頁：標題 12 天的慶典內幕，影展活動介紹文字下方是雲朵與樓梯的黑白圖形" },
+        { src:window.__IMG[73], portrait:true, cap:"單頁 6 — DEFINE THE STATE OF CINEMA",
+          alt:"單頁：黑底大字 DEFINE THE STATE OF CINEMA，下方是雲朵與樓梯的黑白圖形" }
+      ] },
+    { id:"andr-shedding-skin-tour", cat:"film", catZh:"影像",
+      title:"260919_Andr_Shedding Skin Tour", en:"LIVE SHOW DOCUMENT",
+      year:"2026", role:"活動紀錄",
+      meta4k:"Format / 形式", meta4v:"活動紀錄影片・12 分 47 秒",
+      video:{ youtube:"wXBxHyx7SDw", poster:window.__IMG[74] },
+      cover:{src:window.__IMG[75], pos:"50% 8%", posM:"88% 8%",
+        alt:"Andr 巡迴演出紀錄畫面：紅色舞台燈光下，戴著棒球帽的 Andr 抱著白色電吉他雙手握麥克風演唱，前景是觀眾的黑色剪影"},
+      intro:"以貼近觀眾視角的呈現紀錄歌手Andr在2026.9.19於華山Legacy的巡迴演出，紀錄舞台細節、觀眾反應、樂手狀態與互動，重現當時如夢似幻的夜晚。" }
+  ];
+
+  function toSlides(list){
+    return list.map(function(g){
+      return { html:'<img src="' + g.src + '" alt="' + g.alt + '" loading="lazy" decoding="async"' +
+                 (g.w && g.h ? ' width="' + g.w + '" height="' + g.h + '"' : "") + ">",
+               src:g.src, alt:g.alt,
+               cap:g.cap, wide:!!g.wide, portrait:!!g.portrait, half:!!g.half };
+    });
+  }
+  function slidesFor(w){
+    if(!w.gallery) return [];
+    return toSlides(w.gallery);
+  }
+  /* 圖集欄數：寬圖跨整列，其餘依張數排 2–3 欄，避免最後一列留空欄 */
+  function galGridClass(slides){
+    /* 手冊式圖集：跨頁 wide 整列、單頁 half 兩張並排（封面＋p.01、p.20＋封底） */
+    if(slides.some(function(s){ return s.half; })) return "gal-grid cols-2";
+    var rest = slides.filter(function(s){ return !s.wide; }).length;
+    var cols = rest <= 1 ? 1 : (rest === 2 || rest === 4 ? 2 : 3);
+    var cls = "gal-grid" + (cols !== 3 ? " cols-" + cols : "");
+    if(slides.some(function(s){ return s.portrait; })) cls += " has-portrait";
+    return cls;
+  }
+  /* 封面圖：有手機專用裁切圖（srcM）時以 <picture> 切換——
+     首頁磚塊依視窗比例（偏窄時用手機版），作品頁封面依寬度（手機版 7:5 用手機版） */
+  function coverHTML(w, forDetail){
+    var img = '<img src="' + w.cover.src + '" alt="' + w.cover.alt + '" style="--pos:' + w.cover.pos +
+      ";--pos-m:" + (w.cover.posM || w.cover.pos) + '">';
+    if(!w.cover.srcM) return img;
+    var media = forDetail ? "(max-width:900px)" : "(max-aspect-ratio:8/5)";
+    return '<picture><source media="' + media + '" srcset="' + w.cover.srcM + '">' + img + "</picture>";
+  }
+
+  /* 長標題（如 260919_Andr_Shedding Skin Tour）在底線後提供斷行點，
+     避免手機把單字從中間切開 */
+  function titleHTML(t){ return t.replace(/_/g, "_<wbr>"); }
+
+  /* ---------- marquee ---------- */
+  function mq(el, words){
+    var one = words.map(function(w){ return "<span>" + w + "<em>✕</em></span>"; }).join("");
+    el.innerHTML = one + one + one + one;
+  }
+  mq($("#mq1"), ["Design","Film","Planning","Mr.Ben","Design","Film","Planning","Mr.Ben"]);
+  mq($("#mq2"), ["Let's Talk","Design","Film","Planning","Mr.Ben"]);
+
+  /* ---------- rotating hero word ---------- */
+  var words = ["設計","影像","企劃"], wi = 0, rotEl = $("#rotWord");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduceMotion){
+    setInterval(function(){
+      rotEl.classList.add("out");
+      setTimeout(function(){
+        wi = (wi + 1) % words.length;
+        rotEl.textContent = words[wi];
+        rotEl.classList.remove("out");
+        rotEl.classList.add("in");
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ rotEl.classList.remove("in"); }); });
+      }, 390);
+    }, 2400);
+  }
+
+  /* ---------- hero parallax ---------- */
+  var heroImg = $("#heroImg"), ticking = false;
+  if(!reduceMotion){
+    window.addEventListener("scroll", function(){
+      if(ticking) return; ticking = true;
+      requestAnimationFrame(function(){
+        var y = window.scrollY;
+        if(y < window.innerHeight * 1.2) heroImg.style.transform = "translateY(" + (y * 0.22) + "px)";
+        ticking = false;
+      });
+    }, { passive:true });
+  }
+
+  /* ---------- filters + grid ---------- */
+  var CATS = [
+    { id:"all", zh:"全部", en:"All" },
+    { id:"design", zh:"設計", en:"Design" },
+    { id:"film", zh:"影像", en:"Film" },
+    { id:"planning", zh:"企劃", en:"Planning" }
+  ];
+  var filtersEl = $("#filters"), gridEl = $("#grid"), activeCat = "all";
+  CATS.forEach(function(c){
+    var n = c.id === "all" ? WORKS.length : WORKS.filter(function(w){ return w.cat === c.id; }).length;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = c.zh + " " + c.en + "<i>" + n + "</i>";
+    b.setAttribute("aria-pressed", c.id === activeCat ? "true" : "false");
+    if(c.id === activeCat) b.className = "on";
+    b.addEventListener("click", function(){
+      activeCat = c.id;
+      $$("button", filtersEl).forEach(function(x){ x.classList.remove("on"); x.setAttribute("aria-pressed","false"); });
+      b.classList.add("on"); b.setAttribute("aria-pressed","true");
+      renderGrid();
+    });
+    filtersEl.appendChild(b);
+  });
+
+  function renderGrid(){
+    var list = WORKS.filter(function(w){ return activeCat === "all" || w.cat === activeCat; });
+    gridEl.innerHTML = "";
+    list.forEach(function(w, i){
+      var idx = WORKS.indexOf(w);
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "card";
+      card.style.animationDelay = (i * 0.07) + "s";
+      card.setAttribute("aria-label", "查看作品：" + w.title);
+      card.innerHTML =
+        '<span class="cover">' + coverHTML(w) + "</span>" +
+        '<span class="card-info">' +
+          "<h3>" + titleHTML(w.title) + "</h3>" +
+          '<span class="card-meta"><span class="no">0' + (idx + 1) + "</span> — " +
+            w.catZh + " / " + w.year + " / Mr.Ben</span>" +
+        "</span>" +
+        '<span class="card-arr" aria-hidden="true">+</span>';
+      card.addEventListener("click", function(){ navigate("#/work/" + w.id); });
+      gridEl.appendChild(card);
+    });
+  }
+  renderGrid();
+
+  /* ---------- services accordion ---------- */
+  var SERVICES = [
+    { en:"Design", zh:"設計", desc:"從海報、品牌識別到社群視覺，用獨特的美學打造世界觀。重視字體與版面的秩序感，也敢在對的地方打破它。",
+      chips:["海報 / 主視覺","品牌識別","社群圖文","印刷品","簡報視覺"],
+      fit:"適合：活動宣傳、新品牌起步、需要一套能長期使用的視覺系統的人。" },
+    { en:"Film", zh:"影像", desc:"短片、MV、紀錄與活動側拍。從腳本、分鏡到剪輯後製，用畫面和節奏把故事說完。",
+      chips:["短片 / MV","活動紀錄","訪談影片","剪輯後製"],
+      fit:"適合：有故事想被看見的品牌、創作者與活動主辦方。" },
+    { en:"Planning", zh:"企劃", desc:"品牌與內容企劃：定義目標和受眾，設計體驗與傳播節奏。企劃和設計、影像一起做，把幻想變成現實。",
+      chips:["內容企劃","社群經營規劃","提案簡報"],
+      fit:"適合：想辦活動、做內容，卻還缺一個把事情串起來的人。" }
+  ];
+  var svcEl = $("#svc");
+  SERVICES.forEach(function(s, i){
+    var item = document.createElement("div");
+    item.className = "svc-item" + (i === 0 ? " open" : "");
+    item.innerHTML =
+      '<button class="svc-head" type="button" aria-expanded="' + (i === 0) + '">' +
+        '<span class="no">0' + (i + 1) + '</span><span class="en">' + s.en + '</span>' +
+        '<span class="zh">' + s.zh + '</span><span class="plus" aria-hidden="true">+</span></button>' +
+      '<div class="svc-body"><div class="svc-in"><p>' + s.desc + '</p>' +
+        '<ul class="chips">' + s.chips.map(function(c){ return "<li>" + c + "</li>"; }).join("") + "</ul>" +
+        '<p class="fit"><b>適合需求 —</b> ' + s.fit.replace("適合：","") + "</p></div></div>";
+    svcEl.appendChild(item);
+    var head = $(".svc-head", item), body = $(".svc-body", item);
+    if(i === 0) requestAnimationFrame(function(){ body.style.maxHeight = body.scrollHeight + "px"; });
+    head.addEventListener("click", function(){
+      var isOpen = item.classList.contains("open");
+      $$(".svc-item", svcEl).forEach(function(x){
+        x.classList.remove("open");
+        $(".svc-body", x).style.maxHeight = "0px";
+        $(".svc-head", x).setAttribute("aria-expanded","false");
+      });
+      if(!isOpen){
+        item.classList.add("open");
+        body.style.maxHeight = body.scrollHeight + "px";
+        head.setAttribute("aria-expanded","true");
+      }
+    });
+  });
+
+  /* ---------- mobile menu ---------- */
+  var menu = $("#menu"), burger = $("#burger");
+  function setMenu(open){
+    menu.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    document.body.classList.toggle("lock", open);
+    if(open) $("#menuClose").focus();
+  }
+  burger.addEventListener("click", function(){ setMenu(true); });
+  $("#menuClose").addEventListener("click", function(){ setMenu(false); });
+  $$("a", menu).forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+
+  /* ---------- detail overlay + gallery grid ---------- */
+  var detail = $("#detail"), detailBody = $("#detailBody"), curWork = 0, curSlides = [], curPhotoSlides = [];
+  /* 圖庫圖片不放可見圖說（編號、封面封底標示、描述一律移除）；
+     cap 只保留在 aria-label，供輔助科技辨識 */
+  function galItem(s, i, numbered, set){
+    return '<button type="button" class="gal-item' + (s.wide ? " wide" : "") + (s.portrait ? " portrait" : "") + '" data-i="' + i +
+      (set ? '" data-set="' + set : "") +
+      '" aria-label="放大' + (numbered ? "第 " + (i + 1) + " 張" : "") + "圖：" + s.cap + '">' +
+      '<span class="gal-media">' + s.html + '<span class="gal-zoom" aria-hidden="true">⤢</span></span></button>';
+  }
+  /* 幻燈片下方只顯示頁碼計數：取 cap 中「 — 」前的部分（如 p.04–05），
+     後面的內容描述不顯示（原始 cap 與 alt 保留，供無障礙標籤使用） */
+  function pageLabel(cap){ return String(cap).split(" — ")[0]; }
+  /* 幻燈片（手冊／GENZ 內頁、坎城單頁共用）：一次一張置中、左右箭頭、
+     頁碼計數只顯示頁碼、進度條、手機滑動、點圖開燈箱；無可見圖說。
+     offset 為幻燈片首張在整組圖集中的序號（燈箱依整組順序切換） */
+  function slideshowHTML(inner, offset, noun, extraCls){
+    return '<div class="slideshow' + (extraCls || "") + '" id="slideshow" data-offset="' + offset + '">' +
+        '<div class="slide-stage" id="slideStage">' +
+          inner.map(function(s, i){
+            return '<img class="slide-img' + (i === 0 ? " on" : "") + '" src="' + s.src + '" alt="' + s.alt +
+              '" loading="lazy" draggable="false"' + (i === 0 ? "" : ' aria-hidden="true"') + ">";
+          }).join("") +
+          '<button type="button" class="slide-open" id="slideOpen" aria-label="放大' + noun + "：" + inner[0].cap +
+            '"><span class="gal-zoom" aria-hidden="true">⤢</span></button>' +
+        "</div>" +
+        '<div class="slide-prog" aria-hidden="true"><span id="slideProg" style="width:' + (100 / inner.length) + '%"></span></div>' +
+        '<div class="slide-ctl">' +
+          '<button type="button" class="car-btn" id="slidePrev" aria-label="' + noun + '上一張">←</button>' +
+          '<div class="slide-info" aria-live="polite"><span class="slide-count mono" id="slideCount">1 / ' + inner.length + "</span>" +
+          '<span class="slide-cap" id="slideCap">' + pageLabel(inner[0].cap) + "</span></div>" +
+          '<button type="button" class="car-btn" id="slideNext" aria-label="' + noun + '下一張">→</button>' +
+        "</div></div>";
+  }
+  function galleryHTML(w){
+    /* 坎城折頁：左完整折頁正面展開圖、右背面卡司海報並列，
+       下方六個單頁改幻燈片；無可見圖說，燈箱依展開圖→海報→六單頁共八張切換 */
+    if(w.pairLead){
+      return '<div class="gal-block"><div class="gal-grid cols-2">' +
+          galItem(curSlides[0], 0, true) + galItem(curSlides[1], 1, true) + "</div></div>" +
+        '<div class="gal-block">' + slideshowHTML(curSlides.slice(2), 2, "單頁", " portrait") + "</div>";
+    }
+    if(!w.gallerySplit){
+      return '<div class="' + galGridClass(curSlides) + '">' +
+        curSlides.map(function(s, i){ return galItem(s, i, true); }).join("") + "</div>";
+    }
+    /* 手冊：封面（首張）與封底（末張）網格並列，中間內頁改幻燈片；燈箱仍依整本頁序 */
+    var last = curSlides.length - 1, inner = curSlides.slice(1, last);
+    return '<div class="gal-block"><p class="gal-sub"><b>Cover / Back</b> — 封面・封底</p>' +
+        '<div class="gal-grid cols-2">' + galItem(curSlides[0], 0, false) + galItem(curSlides[last], last, false) + "</div></div>" +
+      '<div class="gal-block"><p class="gal-sub"><b>Inner Pages</b> — 內頁</p>' +
+        slideshowHTML(inner, 1, "內頁") + "</div>";
+  }
+  /* 實體照片小節（GENZ）：內頁幻燈片之後、LANDING PAGE 之前；
+     網格兩欄、原比例不裁切，直式照片跨兩列補齊；燈箱只在這組照片內切換 */
+  function photosHTML(w){
+    if(!w.photos || !w.photos.length) return "";
+    return '<div class="detail-sec"><h3>Photos / 實體照片</h3><div class="body">' +
+      '<div class="gal-grid cols-2 photos-grid">' +
+      curPhotoSlides.map(function(s, i){ return galItem(s, i, true, "photos"); }).join("") +
+      "</div></div></div>";
+  }
+  /* 幻燈片狀態：slideIdx 為幻燈片內序號，整組圖集序號 = slideIdx + slideOffset
+     （手冊／GENZ 封面佔第 0 張 offset=1；坎城展開圖與海報佔前兩張 offset=2） */
+  var slideIdx = 0, slideTotal = 0, slideOffset = 1, slideSuppressUntil = 0;
+  function showSlide(i, dir){
+    var box = $("#slideshow");
+    if(!box || !slideTotal) return;
+    slideIdx = (i + slideTotal) % slideTotal;
+    box.classList.toggle("dir-prev", dir < 0);
+    $$(".slide-img", box).forEach(function(img, j){
+      img.classList.toggle("on", j === slideIdx);
+      if(j === slideIdx) img.removeAttribute("aria-hidden");
+      else img.setAttribute("aria-hidden", "true");
+    });
+    var s = curSlides[slideIdx + slideOffset];
+    $("#slideCount").textContent = (slideIdx + 1) + " / " + slideTotal;
+    $("#slideCap").textContent = pageLabel(s.cap);
+    $("#slideProg").style.width = ((slideIdx + 1) / slideTotal * 100) + "%";
+    $("#slideOpen").setAttribute("aria-label", "放大" + (slideOffset > 1 ? "單頁" : "內頁") + "：" + s.cap);
+  }
+  function initSlideshow(){
+    var box = $("#slideshow");
+    slideTotal = box ? $$(".slide-img", box).length : 0;
+    slideOffset = box ? (parseInt(box.dataset.offset, 10) || 1) : 1;
+    slideIdx = 0;
+    if(!box) return;
+    $("#slidePrev").addEventListener("click", function(){ showSlide(slideIdx - 1, -1); });
+    $("#slideNext").addEventListener("click", function(){ showSlide(slideIdx + 1, 1); });
+    $("#slideOpen").addEventListener("click", function(){
+      if(Date.now() < slideSuppressUntil) return; /* 剛滑動切換，避免誤開燈箱 */
+      openLightbox(slideIdx + slideOffset);
+    });
+    var sx = null, sy = null, stage = $("#slideStage");
+    stage.addEventListener("pointerdown", function(e){ sx = e.clientX; sy = e.clientY; });
+    stage.addEventListener("pointerup", function(e){
+      if(sx === null) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      sx = sy = null;
+      if(Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4){
+        slideSuppressUntil = Date.now() + 400;
+        showSlide(slideIdx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+      }
+    });
+    stage.addEventListener("pointercancel", function(){ sx = sy = null; });
+  }
+  /* 作品介紹：支援單段字串或多段陣列，所有段落統一以 lead 大字呈現
+     （字級／行高／字重與第一段一致，新作品比照） */
+  function introHTML(w){
+    var paras = Array.isArray(w.intro) ? w.intro : [w.intro];
+    return paras.map(function(p){
+      return '<p class="lead">' + p + "</p>";
+    }).join("");
+  }
+  /* 廣告落地頁：長圖分段圖片在 9:16 容器內無縫接續上下捲動，附捲動提示與進度 */
+  function landingHTML(w){
+    if(!w.landing) return "";
+    var imgs = w.landing.segs.map(function(s, i){
+      return '<img src="' + s.src + '" alt="' + (i === 0 ? w.landing.alt : "") +
+        '" width="960" height="' + s.h + '" loading="lazy" decoding="async">';
+    }).join("");
+    return '<div class="detail-sec"><h3>Landing Page / 廣告落地頁</h3><div class="body">' +
+      '<div class="landing-head">' +
+        '<p class="landing-hint">上下捲動，瀏覽完整落地頁<span class="arr" aria-hidden="true">↓</span></p>' +
+        '<span class="landing-pct mono" id="landingPct">0%</span></div>' +
+      '<div class="landing-scroll" id="landingScroll" tabindex="0" role="region" aria-label="廣告落地頁長圖，可上下捲動瀏覽">' +
+        imgs +
+      "</div>" +
+      '<div class="landing-prog" aria-hidden="true"><span id="landingProg"></span></div>' +
+      '<div class="landing-foot"><span class="mono">Advertising Landing Page</span>' +
+        '<button type="button" class="landing-top" id="landingTop">回到落地頁頂部 <span aria-hidden="true">↑</span></button></div>' +
+      "</div></div>";
+  }
+  function initLanding(){
+    var box = $("#landingScroll");
+    if(!box) return;
+    var prog = $("#landingProg"), pct = $("#landingPct");
+    function update(){
+      var max = box.scrollHeight - box.clientHeight;
+      var ratio = max > 0 ? Math.min(1, Math.max(0, box.scrollTop / max)) : 0;
+      prog.style.width = (ratio * 100) + "%";
+      pct.textContent = Math.round(ratio * 100) + "%";
+    }
+    box.addEventListener("scroll", update, { passive:true });
+    update();
+    $("#landingTop").addEventListener("click", function(){
+      box.scrollTo({ top:0, behavior: reduceMotion ? "auto" : "smooth" });
+      box.focus({ preventScroll:true });
+    });
+  }
+  function openDetail(idx){
+    curWork = idx;
+    var w = WORKS[idx];
+    curSlides = slidesFor(w);
+    curPhotoSlides = w.photos ? toSlides(w.photos) : [];
+    var next = WORKS[(idx + 1) % WORKS.length];
+    $("#detailCrumb").textContent = "Work 0" + (idx + 1) + " / " + w.catZh;
+    /* 短片作品頁與其他作品同版式：封面圖置頂、標題、欄位、INTRO；
+       原圖集區塊改為影片（WATCH）。#056 起兩支影片都改 YouTube 連結
+       （發布影片內容檢查未通過，站內 mp4 已移除）：維持原 4:3 版位與封面圖，
+       中央加播放鈕，點封面或播放鈕於新分頁開 YouTube；下方左側不放小字說明，
+       只保留右側「在 YouTube 開啟」連結。 */
+    var ytURL = w.video ? "https://www.youtube.com/watch?v=" + w.video.youtube : "";
+    var videoHTML = w.video ?
+      '<div class="detail-sec"><h3>Watch / 觀看影片</h3><div class="body">' +
+        '<a class="video-frame" href="' + ytURL + '" target="_blank" rel="noopener noreferrer"' +
+          ' aria-label="在 YouTube 觀看影片：' + w.title + '（新分頁開啟）">' +
+          '<img src="' + (w.video.poster || w.cover.src) + '" alt="" loading="lazy" decoding="async">' +
+          '<span class="video-play" aria-hidden="true">' +
+            '<svg viewBox="0 0 24 24" focusable="false"><path d="M6 3.8v16.4L20 12z"/></svg></span></a>' +
+        '<div class="video-foot">' +
+        '<a href="' + ytURL + '" target="_blank" rel="noopener noreferrer">' +
+        '在 YouTube 開啟<span class="arr" aria-hidden="true">↗</span></a></div></div></div>' : "";
+    detailBody.innerHTML =
+      '<div class="detail-hero"><div class="frame">' + coverHTML(w, true) + "</div></div>" +
+      '<div class="detail-wrap">' +
+      '<div class="detail-title"><p class="mono">' + w.catZh + " — " + w.en + "</p>" +
+        "<h2>" + titleHTML(w.title) + '</h2><p class="en">' + w.en + "</p></div>" +
+      '<div class="detail-meta">' +
+        '<div><p class="k mono">Category / 分類</p><p class="v">' + w.catZh + "</p></div>" +
+        '<div><p class="k mono">Year / 年份</p><p class="v">' + w.year + "</p></div>" +
+        '<div><p class="k mono">Role / 角色</p><p class="v">' + w.role + "</p></div>" +
+        '<div><p class="k mono">' + w.meta4k + '</p><p class="v">' + w.meta4v + "</p></div></div>" +
+      '<div class="detail-sec"><h3>Intro / 作品介紹</h3><div class="body">' + introHTML(w) + "</div></div>" +
+      (w.video ? videoHTML :
+        '<div class="detail-sec"><h3>Gallery / 圖集</h3><div class="body">' +
+        galleryHTML(w) +
+        "</div></div>") +
+      photosHTML(w) +
+      landingHTML(w) +
+      '<button class="next-proj" id="nextProj" type="button"><span><span class="k mono">Next Project / 下一件作品</span>' +
+        '<span class="t" style="display:block">' + titleHTML(next.title) + '</span></span><span class="plus" aria-hidden="true">+</span></button></div>';
+    detail.classList.add("open");
+    document.body.classList.add("lock");
+    detail.scrollTop = 0;
+    $("#detailClose").focus();
+    $$(".gal-item").forEach(function(s){
+      s.addEventListener("click", function(){
+        openLightbox(parseInt(s.dataset.i, 10), s.dataset.set === "photos" ? curPhotoSlides : curSlides);
+      });
+    });
+    initSlideshow();
+    initLanding();
+    $("#nextProj").addEventListener("click", function(){ navigate("#/work/" + WORKS[(curWork + 1) % WORKS.length].id); });
+  }
+  function hideDetail(){
+    detail.classList.remove("open");
+    if(!lightbox.classList.contains("open")) document.body.classList.remove("lock");
+  }
+  function closeDetail(){
+    navigate("#/");
+  }
+  $("#detailClose").addEventListener("click", closeDetail);
+
+  /* ---------- lightbox ---------- */
+  var lightbox = $("#lightbox"), lbIdx = 0, lbSlides = [];
+  /* 燈箱以開啟時傳入的那組圖片為範圍切換（圖集或 PHOTOS 各自獨立） */
+  function openLightbox(i, slides){
+    lbSlides = slides && slides.length ? slides : curSlides;
+    lbIdx = i;
+    lightbox.classList.add("open");
+    document.body.classList.add("lock");
+    renderLb();
+    $("#lbClose").focus();
+  }
+  function renderLb(){
+    $("#lbStage").innerHTML = lbSlides[lbIdx].html;
+    /* 燈箱不放描述圖說，只保留上方張數計數 */
+    $("#lbCount").textContent = (lbIdx + 1) + " / " + lbSlides.length;
+  }
+  function closeLightbox(){
+    lightbox.classList.remove("open");
+    if(!detail.classList.contains("open")) document.body.classList.remove("lock");
+  }
+  $("#lbClose").addEventListener("click", closeLightbox);
+  $("#lbPrev").addEventListener("click", function(){ lbIdx = (lbIdx - 1 + lbSlides.length) % lbSlides.length; renderLb(); });
+  $("#lbNext").addEventListener("click", function(){ lbIdx = (lbIdx + 1) % lbSlides.length; renderLb(); });
+  lightbox.addEventListener("click", function(e){ if(e.target === lightbox || e.target.id === "lbStage") closeLightbox(); });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+      if(lightbox.classList.contains("open")) closeLightbox();
+      else if(detail.classList.contains("open")) closeDetail();
+      else if(menu.classList.contains("open")) setMenu(false);
+    }
+    if(lightbox.classList.contains("open")){
+      if(e.key === "ArrowLeft") $("#lbPrev").click();
+      if(e.key === "ArrowRight") $("#lbNext").click();
+    } else if(detail.classList.contains("open") && slideTotal){
+      var box = $("#slideshow");
+      if(box){
+        var r = box.getBoundingClientRect();
+        if(r.bottom > 0 && r.top < window.innerHeight){
+          if(e.key === "ArrowLeft") showSlide(slideIdx - 1, -1);
+          if(e.key === "ArrowRight") showSlide(slideIdx + 1, 1);
+        }
+      }
+    }
+  });
+
+  /* ---------- contact form: 自訂下拉（固定向下展開） ---------- */
+  var dropdowns = $$("[data-dd]").map(function(dd){
+    var btn = $(".dd-btn", dd), list = $(".dd-list", dd), hidden = $('input[type="hidden"]', dd);
+    var valEl = $(".dd-val", btn), opts = $$("li[role='option']", list);
+    var selIdx = 0, actIdx = 0;
+    opts.forEach(function(o, i){ if(o.getAttribute("aria-selected") === "true") selIdx = i; });
+    function setActive(i){
+      actIdx = (i + opts.length) % opts.length;
+      opts.forEach(function(o, j){ o.classList.toggle("active", j === actIdx); });
+      list.setAttribute("aria-activedescendant", opts[actIdx].id);
+      /* 只捲選單本身，不讓整個頁面跟著跳 */
+      var o = opts[actIdx];
+      if(o.offsetTop < list.scrollTop) list.scrollTop = o.offsetTop;
+      else if(o.offsetTop + o.offsetHeight > list.scrollTop + list.clientHeight)
+        list.scrollTop = o.offsetTop + o.offsetHeight - list.clientHeight;
+    }
+    function open(){
+      dropdowns.forEach(function(d){ if(d.dd !== dd) d.close(); });
+      dd.classList.add("open");
+      btn.setAttribute("aria-expanded", "true");
+      setActive(selIdx);
+      list.focus({ preventScroll:true });
+    }
+    function close(refocus){
+      if(!dd.classList.contains("open")) return;
+      dd.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+      list.removeAttribute("aria-activedescendant");
+      if(refocus) btn.focus();
+    }
+    function choose(i){
+      selIdx = i;
+      opts.forEach(function(o, j){ o.setAttribute("aria-selected", j === i ? "true" : "false"); });
+      hidden.value = opts[i].getAttribute("data-value") || "";
+      valEl.textContent = opts[i].querySelector("span").textContent;
+      btn.classList.toggle("is-placeholder", hidden.value === "");
+      hidden.dispatchEvent(new Event("input", { bubbles:true }));
+      hidden.dispatchEvent(new Event("change", { bubbles:true }));
+      close(true);
+    }
+    btn.addEventListener("click", function(){
+      if(dd.classList.contains("open")) close(true); else open();
+    });
+    btn.addEventListener("keydown", function(e){
+      if(e.key === "ArrowDown" || e.key === "ArrowUp"){
+        e.preventDefault(); open();
+        if(e.key === "ArrowUp") setActive(selIdx - 1);
+      }
+    });
+    list.addEventListener("keydown", function(e){
+      if(e.key === "ArrowDown"){ e.preventDefault(); setActive(actIdx + 1); }
+      else if(e.key === "ArrowUp"){ e.preventDefault(); setActive(actIdx - 1); }
+      else if(e.key === "Home"){ e.preventDefault(); setActive(0); }
+      else if(e.key === "End"){ e.preventDefault(); setActive(opts.length - 1); }
+      else if(e.key === "Enter" || e.key === " "){ e.preventDefault(); choose(actIdx); }
+      else if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); close(true); }
+      else if(e.key === "Tab"){ close(false); }
+    });
+    opts.forEach(function(o, i){
+      o.addEventListener("mouseenter", function(){ setActive(i); });
+      o.addEventListener("click", function(){ choose(i); });
+    });
+    var label = dd.parentElement.querySelector("label");
+    if(label) label.addEventListener("click", function(e){
+      e.stopPropagation();
+      if(dd.classList.contains("open")) close(true); else open();
+    });
+    return { dd:dd, close:close };
+  });
+  document.addEventListener("click", function(e){
+    dropdowns.forEach(function(d){ if(!d.dd.contains(e.target)) d.close(false); });
+  });
+
+  /* ---------- contact form validation ---------- */
+  var form = $("#cform");
+  function setErr(name, bad){
+    var f = $('.field[data-f="' + name + '"]', form);
+    if(f) f.classList.toggle("err", bad);
+    if(name === "type") $("#f-type").setAttribute("aria-invalid", bad ? "true" : "false");
+    return !bad;
+  }
+  ["name","email","type","message"].forEach(function(n){
+    var input = form.elements[n];
+    input.addEventListener("input", function(){ setErr(n, false); });
+    input.addEventListener("change", function(){ setErr(n, false); });
+  });
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = form.elements.name.value.trim();
+    var email = form.elements.email.value.trim();
+    var type = form.elements.type.value;
+    var budget = form.elements.budget.value;
+    var message = form.elements.message.value.trim();
+    var ok = true, firstBad = null;
+    var checks = [
+      ["name", name.length > 0],
+      ["email", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)],
+      ["type", type !== ""],
+      ["message", message.length >= 10]
+    ];
+    checks.forEach(function(c){
+      if(!setErr(c[0], !c[1])){ ok = false; if(!firstBad) firstBad = (c[0] === "type" ? $("#f-type") : form.elements[c[0]]); }
+    });
+    if(!ok){ firstBad.focus(); return; }
+    var text = "Hi Mr.Ben，我是" + name + "。\n" +
+      "需求類型：" + type + (budget ? "\n預算範圍：" + budget : "") + "\n" +
+      "需求內容：" + message + "\n" +
+      "回覆信箱：" + email;
+    $("#formText").textContent = text;
+    $("#mailBtn").href = "mailto:yaosam59@gmail.com?subject=" +
+      encodeURIComponent("合作詢問 — " + type + "｜" + name) +
+      "&body=" + encodeURIComponent(text);
+    var out = $("#formOut");
+    out.classList.add("show");
+    $("#copyHint").textContent = "直接寄出，或複製後貼到 Instagram 私訊。";
+    out.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+  });
+  $("#copyBtn").addEventListener("click", function(){
+    var text = $("#formText").textContent;
+    function done(){ $("#copyHint").textContent = "已複製 ✓ 貼上就能寄出。"; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(err){ $("#copyHint").textContent = "複製失敗，請長按上方文字手動複製。"; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ---------- scroll reveal + nav highlight ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12 });
+  $$(".rv").forEach(function(el){ io.observe(el); });
+
+  /* ---------- page router（分頁切換：#/ 首頁、#/services、#/about、#/contact、#/work/<id> 作品介紹） ---------- */
+  var PAGES = { home:"Mr.Ben 個人作品集 — 設計 / 影像 / 企劃",
+                services:"專長 Services | Mr.Ben",
+                about:"關於我 About | Mr.Ben",
+                contact:"聯絡 Contact | Mr.Ben" };
+  var curPage = "home", homeScroll = 0, firstRoute = true;
+  function fixSvcHeight(){
+    var open = $(".svc-item.open", svcEl);
+    if(open){ var b = $(".svc-body", open); b.style.maxHeight = b.scrollHeight + "px"; }
+  }
+  window.addEventListener("resize", function(){ if(curPage === "services") fixSvcHeight(); });
+  function showPage(name, opts){
+    opts = opts || {};
+    curPage = name;
+    $$(".page").forEach(function(pg){ pg.classList.toggle("active", pg.dataset.page === name); });
+    $$(".nav-links a").forEach(function(a){
+      var on = a.dataset.nav === name;
+      a.classList.toggle("on", on);
+      if(on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    document.title = PAGES[name];
+    if(name === "services") fixSvcHeight();
+    if(!opts.keepScroll) window.scrollTo(0, opts.scrollY || 0);
+    if(opts.focus){
+      var pg = $("#page-" + name);
+      if(pg) pg.focus({ preventScroll:true });
+    }
+  }
+  function route(hashOverride){
+    var hash = (typeof hashOverride === "string") ? hashOverride : location.hash;
+    var parts = hash.replace(/^#\/?/, "").split("/");
+    if(menu.classList.contains("open")) setMenu(false);
+    if(parts[0] === "work" && parts[1]){
+      var idx = -1;
+      WORKS.forEach(function(w, i){ if(w.id === parts[1]) idx = i; });
+      if(idx >= 0){
+        if(!detail.classList.contains("open")) homeScroll = window.scrollY;
+        showPage("home", { keepScroll:true });
+        openDetail(idx);
+        document.title = WORKS[idx].title + " | Mr.Ben 作品介紹";
+        firstRoute = false;
+        return;
+      }
+    }
+    var wasDetail = detail.classList.contains("open");
+    if(wasDetail) hideDetail();
+    if(parts[0] === "work"){ /* 舊錨點 #work：回首頁並捲到作品區 */
+      showPage("home", { keepScroll:true });
+      var ws = document.getElementById("work");
+      if(ws) ws.scrollIntoView({ behavior: (firstRoute || reduceMotion) ? "auto" : "smooth" });
+    } else {
+      var name = Object.prototype.hasOwnProperty.call(PAGES, parts[0]) ? parts[0] : "home";
+      if(wasDetail && name === "home") showPage("home", { scrollY: homeScroll });
+      else showPage(name, { focus: !firstRoute });
+    }
+    firstRoute = false;
+  }
+  /* 切頁不依賴瀏覽器的 hash 跳轉：在內嵌頁面（sandboxed iframe / srcdoc）裡，
+     點 href="#/about" 可能被擋下或不觸發 hashchange，看起來就像沒反應。
+     改為攔截點擊、直接切換分頁；網址列的 hash 只是順手同步，失敗也不影響切頁。 */
+  function navigate(hash){
+    try { history.pushState(null, "", hash); } catch (e) { /* 內嵌環境可能禁止改網址，忽略即可 */ }
+    route(hash);
+  }
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    e.preventDefault();
+    navigate(a.getAttribute("href"));
+  });
+  window.addEventListener("hashchange", function(){ route(); });
+  window.addEventListener("popstate", function(){ route(); });
+  route();
+
+  /* ---------- back to top / scroll cue ---------- */
+  $("#toTop").addEventListener("click", function(){
+    window.scrollTo({ top:0, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+  var cue = $("#scrollCue");
+  if(cue) cue.addEventListener("click", function(){
+    document.getElementById("work").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+  });
+})();
+</script>
+</body>
+</html>
